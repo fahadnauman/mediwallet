@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MediWallet — Intelligent Medication Management</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- INLINED CSS: PREMIUM UI -->
+    <style>
+        :root {
+            --color-white: #ffffff;
+            --color-black: #111111;
+            --color-gray-light: #f4f6f8;
+            --color-gray-border: #e2e8f0;
+            --color-navy: #0b4a8e;
+            --color-teal: #23a67d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-gray-light);
+            color: var(--color-black);
+            
+            /* Strict Mobile Optimization */
+            max-width: 480px !important;
+            margin: 0 auto !important;
+            background: #ffffff !important;
+            min-height: 100vh !important;
+            position: relative !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 20px 10px 20px;
+            background: #ffffff;
+        }
+        .header-logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--color-navy);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-status {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-status i { font-size: 0.6rem; color: #27ae60; }
+
+        .dashboard-container {
+            flex: 1;
+            padding: 15px 20px;
+            padding-bottom: 90px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--color-navy);
+        }
+
+        /* Home Cards */
+        .home-clock-card {
+            background: linear-gradient(135deg, #0a2d59 0%, #0047ab 100%);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 71, 171, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .home-clock-label-top {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.8;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .home-clock-time {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            font-variant-numeric: tabular-nums;
+        }
+        .home-clock-med {
+            background: rgba(255,255,255,0.15);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .home-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .home-stat-chip {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px 10px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 6px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chip-icon { 
+            font-size: 1.5rem; 
+            margin: 0 auto 10px auto; 
+            width: 44px; 
+            height: 44px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: #f0f4f8; 
+            border-radius: 50%; 
+        }
+        .chip-green { color: #27ae60; }
+        .chip-blue { color: #0b4a8e; }
+        .chip-amber { color: #f39c12; }
+        .chip-val { font-size: 1.1rem; font-weight: bold; text-align: center; }
+        .chip-lbl { font-size: 0.65rem; color: #666; text-transform: uppercase; text-align: center; }
+
+        .home-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+        .home-action-btn {
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 16px 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 6px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s ease;
+        }
+        .home-action-btn:active { transform: scale(0.96); }
+        .btn-icon-wrap { font-size: 1.5rem; margin-bottom: 8px; }
+        .btn-dispense { color: #065f46; }
+        .btn-stop { color: #991b1b; }
+        .btn-health { color: #1e40af; }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 10px 30px 10px;
+            border-top: 1px solid #eee;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .nav-btn i { font-size: 1.25rem; margin-bottom: 2px; }
+        .nav-btn.active { color: var(--color-navy); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-logo"><i class="fa-solid fa-capsules"></i> MediWallet</div>
+        <div class="header-status"><i class="fa-solid fa-circle"></i> System Optimal</div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <!-- =================== HOME TAB =================== -->
+        <div id="home-tab" class="tab-content active">
+            <!-- Greeting & Clock -->
+            <div class="home-clock-card">
+                <div class="home-clock-label-top">Next Dose</div>
+                <div class="home-clock-time" id="home-countdown">08:00:00</div>
+                <div class="home-clock-med"><i class="fa-solid fa-pills"></i> Metformin 500mg</div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="home-stats-grid">
+                <div class="home-stat-chip">
+                    <div class="chip-icon chip-green"><i class="fa-solid fa-check"></i></div>
+                    <div class="chip-val">95%</div>
+                    <div class="chip-lbl">Adherence</div>
+                </div>
+                <div class="home-stat-chip">
+                    <div class="chip-icon chip-blue"><i class="fa-solid fa-capsules"></i></div>
+                    <div class="chip-val">3 / 4</div>
+                    <div class="chip-lbl">Today's Doses</div>
+                </div>
+                <div class="home-stat-chip">
+                    <div class="chip-icon chip-amber"><i class="fa-solid fa-battery-half"></i></div>
+                    <div class="chip-val">14</div>
+                    <div class="chip-lbl">Pills Left</div>
+                </div>
+            </div>
+
+            <!-- Actions Row -->
+            <div class="home-actions-grid">
+                <button class="home-action-btn btn-dispense">
+                    <div class="btn-icon-wrap"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                    Dispense
+                </button>
+                <button class="home-action-btn btn-stop">
+                    <div class="btn-icon-wrap"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    Stop
+                </button>
+                <button class="home-action-btn btn-health">
+                    <div class="btn-icon-wrap"><i class="fa-solid fa-heart-pulse"></i></div>
+                    Health
+                </button>
+            </div>
+            
+            <div id="upcoming-medications-list" style="margin-top:20px;">
+                <!-- Ready for expansion -->
+            </div>
+        </div>
+
+        <!-- =================== SCAN TAB =================== -->
+        <div id="scan-tab" class="tab-content">
+            <h2 class="section-title">Scan Prescription</h2>
+            <p>Module ready for OCR integration.</p>
+        </div>
+
+        <!-- =================== HARDWARE TAB =================== -->
+        <div id="hardware-tab" class="tab-content">
+            <h2 class="section-title">Control Center</h2>
+            <p>Module ready for Hardware Integration.</p>
+        </div>
+
+        <!-- =================== STATS TAB =================== -->
+        <div id="stats-tab" class="tab-content">
+            <h2 class="section-title">Analytics Dashboard</h2>
+            <p>Module ready for Analytics Engine.</p>
+        </div>
+
+        <!-- =================== VOICE TAB =================== -->
+        <div id="voice-tab" class="tab-content">
+            <h2 class="section-title">Voice & Settings</h2>
+            <p>Module ready for Voice Module.</p>
+        </div>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="showTab('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('scan')">
+            <i class="fa-solid fa-camera"></i>
+            <span>Scan</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('hardware')">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Hardware</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('stats')">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Stats</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('voice')">
+            <i class="fa-solid fa-microphone"></i>
+            <span>Voice</span>
+        </button>
+    </nav>
+
+    <!-- INLINED JS: GUARANTEED LOGIC -->
+    <script>
+        /**
+         * Robust Navigation Logic
+         * Wrapped in try/catch to ensure navigation never crashes.
+         * Hides all tabs and shows the target tab explicitly.
+         */
+        function showTab(tabId) {
+            try {
+                // 1. Hide all tabs
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.style.display = 'none';
+                    tab.classList.remove('active');
+                });
+                
+                // 2. Show target tab
+                const targetTab = document.getElementById(tabId + '-tab');
+                if (targetTab) {
+                    targetTab.style.display = 'block';
+                    targetTab.classList.add('active');
+                }
+                
+                // 3. Update button active state
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                const activeBtn = document.querySelector(`.nav-btn[onclick="showTab('${tabId}')"]`);
+                if (activeBtn) {
+                    activeBtn.classList.add('active');
+                }
+                
+            } catch (error) {
+                console.error("Navigation error:", error);
+            }
+        }
+        
+        // Initialize default view to ensure consistency
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('home');
+        });
+    </script>
+</body>
+</html>

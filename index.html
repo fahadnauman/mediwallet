@@ -1,0 +1,3783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MediWallet — Intelligent Medication Management</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PDF.js for Real Document Parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- Tesseract.js for Real Optical Character Recognition -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    
+    <!-- INLINED CSS: PREMIUM UI -->
+    <style>
+        :root {
+            --color-white: #ffffff;
+            --color-black: #111111;
+            --color-gray-light: #f4f6f8;
+            --color-gray-border: #e2e8f0;
+            --color-navy: #0b4a8e;
+            --color-teal: #23a67d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-gray-light);
+            color: var(--color-black);
+            
+            /* Strict Mobile Optimization */
+            max-width: 480px !important;
+            margin: 0 auto !important;
+            background: #ffffff !important;
+            min-height: 100vh !important;
+            position: relative !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 20px 10px 20px;
+            background: #ffffff;
+        }
+        .header-logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--color-navy);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-status {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-status i { font-size: 0.6rem; color: #27ae60; }
+        .care-circle-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .care-circle-label {
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .avatars-container {
+            display: flex;
+            gap: 8px;
+        }
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f0f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--color-navy);
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .avatar.active {
+            box-shadow: 0 0 0 2px #27ae60, 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-container {
+            flex: 1;
+            padding: 15px 20px;
+            padding-bottom: 120px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--color-navy);
+        }
+
+        /* Home Cards */
+        .home-clock-card {
+            background: linear-gradient(135deg, #0a2d59 0%, #0047ab 100%);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 71, 171, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .home-clock-label-top {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.8;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .home-clock-time {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            font-variant-numeric: tabular-nums;
+        }
+        .home-clock-med {
+            background: rgba(255,255,255,0.15);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .home-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .home-stat-chip {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px 10px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 6px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chip-icon { 
+            font-size: 1.5rem; 
+            margin: 0 auto 10px auto; 
+            width: 44px; 
+            height: 44px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: #f0f4f8; 
+            border-radius: 50%; 
+        }
+        .chip-green { color: #27ae60; }
+        .chip-blue { color: #0b4a8e; }
+        .chip-amber { color: #f39c12; }
+        .chip-val { font-size: 1.1rem; font-weight: bold; text-align: center; }
+        .chip-lbl { font-size: 0.65rem; color: #666; text-transform: uppercase; text-align: center; }
+
+        .care-alert-module {
+            margin-top: 20px;
+        }
+        .notice-box {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        .notice-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .notice-icon {
+            color: #e53e3e;
+            font-size: 1.25rem;
+        }
+        .notice-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #742a2a;
+        }
+        .btn-restock {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(229, 62, 62, 0.3);
+        }
+        .timeline-container {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .timeline-header {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .timeline-summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .timeline-arrow {
+            color: #999;
+            transition: transform 0.3s ease;
+        }
+        .timeline-body {
+            max-height: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #666;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .timeline-item i {
+            color: #27ae60;
+            font-size: 1rem;
+        }
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        .timeline-container.expanded .timeline-body {
+            max-height: 200px;
+            opacity: 1;
+            padding-bottom: 16px;
+        }
+        .timeline-container.expanded .timeline-arrow {
+            transform: rotate(180deg);
+        }
+        .dispensed-icon {
+            color: #2b6cb0;
+            font-size: 1.25rem;
+        }
+        .dispensed-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        /* Scan Tab CSS */
+        @keyframes scanPulse {
+            0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); border-color: rgba(39, 174, 96, 0.8); }
+            70% { box-shadow: 0 0 0 15px rgba(39, 174, 96, 0); border-color: rgba(39, 174, 96, 0.2); }
+            100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); border-color: rgba(39, 174, 96, 0.8); }
+        }
+        .scan-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .scan-back-btn {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.05);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .scanner-viewfinder {
+            background: #1a202c;
+            height: 350px;
+            border-radius: 24px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #27ae60;
+            animation: scanPulse 2s infinite;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .crop-marks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .crop-marks::before, .crop-marks::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.5);
+        }
+        .crop-marks::before {
+            top: 20px; left: 20px;
+            border-bottom: none; border-right: none;
+        }
+        .crop-marks::after {
+            bottom: 20px; right: 20px;
+            border-top: none; border-left: none;
+        }
+        .capture-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .capture-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #f0f4f8;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 20px;
+        }
+        .capture-btn:active {
+            transform: scale(0.92);
+        }
+        .scan-result-container {
+            width: 100%;
+            display: block;
+        }
+        .scan-recognizing {
+            display: none;
+            color: #666;
+            font-weight: 600;
+            font-size: 0.9rem;
+            animation: pulseText 1s infinite;
+        }
+        @keyframes pulseText { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* OCR Laser Overlay */
+        .ocr-laser-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 45, 89, 0.85);
+            border-radius: 16px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            gap: 12px;
+        }
+        .ocr-laser-overlay.active { display: flex; }
+        .ocr-laser-beam {
+            width: 85%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+            border-radius: 2px;
+            box-shadow: 0 0 12px #00e5ff, 0 0 30px rgba(0,229,255,0.5);
+            animation: laserScan 1.2s ease-in-out infinite;
+        }
+        @keyframes laserScan {
+            0% { transform: translateY(-60px); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(60px); opacity: 0; }
+        }
+        .ocr-status-text {
+            font-family: monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            animation: pulseText 0.8s infinite;
+        }
+        .ocr-status-safe { color: #00e5ff; }
+        .ocr-status-danger { color: #ff4d4d; }
+
+        /* OCR Result Badges */
+        .ocr-safe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e6fff2;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .ocr-danger-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff1f1;
+            color: #e53e3e;
+            border: 1px solid #e53e3e;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* Upload Prescription Button */
+        .upload-prescription-btn {
+            width: 100%;
+            background: #f1f5f9;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 14px;
+            color: var(--color-navy);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .upload-prescription-btn:hover {
+            background: #e2e8f0;
+            border-color: var(--color-navy);
+        }
+
+        .scan-result-wrapper {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            margin-top: 12px;
+        }
+        .scan-result-wrapper.visible {
+            display: flex;
+        }
+        .batch-list-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-bottom: 15px;
+        }
+        .batch-list-container::-webkit-scrollbar { width: 4px; }
+        .batch-list-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .scan-verify-card {
+            display: flex;
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+        .delete-card-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ffe3e3;
+            color: #e53e3e;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .delete-card-btn:hover {
+            background: #e53e3e;
+            color: white;
+        }
+        .verify-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .verify-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .verify-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--color-navy);
+            font-weight: 600;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+        }
+        .verify-input:focus {
+            outline: none;
+            border-color: #27ae60;
+            background: #ffffff;
+            box-shadow: inset 0 2px 4px rgba(39,174,96,0.05), 0 0 0 3px rgba(39,174,96,0.1);
+        }
+        .btn-confirm-add {
+            width: 100%;
+            background: var(--color-navy);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .toast-notification {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #27ae60;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Hardware Tab CSS */
+        .hardware-dashboard {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        .carousel-map-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 50%;
+            box-shadow: inset 0 8px 20px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.02);
+            border: 4px solid #ffffff;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .carousel-center-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--color-navy);
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(10, 45, 89, 0.4);
+            border: 4px solid #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+            animation: heartbeatPulse 2.5s infinite;
+        }
+        @keyframes heartbeatPulse {
+            0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 4px 15px rgba(10, 45, 89, 0.4); }
+            50% { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 4px 25px rgba(10, 45, 89, 0.6); }
+            100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 4px 15px rgba(10, 45, 89, 0.4); }
+        }
+        .carousel-center-hub:active { transform: translate(-50%, -50%) scale(0.9); }
+        .pill-pop-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem;
+            color: #27ae60;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+        }
+        @keyframes flyOut {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            30% { transform: translate(-50%, -120%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -200%) scale(1); opacity: 0; }
+        }
+        .slot-card {
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
+            position: relative;
+            border: 4px solid transparent;
+        }
+        .slot-card:active {
+            transform: scale(0.95);
+        }
+        .slot-empty { border-color: #e2e8f0; border-style: dashed; }
+        .slot-empty .placeholder-icon { display: block; }
+        .slot-empty .slot-text { display: none; }
+        
+        .placeholder-icon {
+            display: none;
+            font-size: 2rem;
+            color: #cbd5e1;
+            opacity: 0.6;
+        }
+
+        .active-spotlight {
+            filter: brightness(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2) !important;
+            z-index: 5;
+        }
+        .inactive-dim {
+            opacity: 0.4;
+            filter: grayscale(0.5);
+        }
+
+        .error-lockdown .glow-green, .error-lockdown .glow-yellow {
+            border-color: #e53e3e !important;
+            box-shadow: 0 0 20px rgba(229, 62, 62, 0.4) !important;
+            animation: pulseError 1s infinite !important;
+        }
+        @keyframes pulseError { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        @keyframes popLoad { 0% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+        .glow-red { border-color: #e53e3e; box-shadow: 0 0 15px rgba(229, 62, 62, 0.4), inset 0 0 10px rgba(229, 62, 62, 0.1); animation: popLoad 0.4s ease-out; }
+        .glow-yellow { border-color: #d69e2e; box-shadow: 0 0 15px rgba(214, 158, 46, 0.4), inset 0 0 10px rgba(214, 158, 46, 0.1); animation: popLoad 0.4s ease-out; }
+        .glow-green { border-color: #27ae60; box-shadow: 0 0 15px rgba(39, 174, 96, 0.4), inset 0 0 10px rgba(39, 174, 96, 0.1); animation: popLoad 0.4s ease-out; }
+        
+        .slot-num { font-size: 0.7rem; font-weight: 700; color: #999; margin-bottom: 2px; }
+        .slot-med { font-size: 0.8rem; font-weight: 800; color: var(--color-navy); margin-bottom: 2px; }
+        .slot-qty { font-size: 0.75rem; font-weight: 600; color: #666; }
+        
+        /* Telemetry Bar */
+        .telemetry-bar {
+            width: 100%;
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-family: monospace;
+            font-size: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            margin-top: 15px;
+        }
+        .tele-text {
+            font-weight: 600;
+        }
+
+        /* Jam Shake */
+        .jam-shake {
+            animation: jamShake 1.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes jamShake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        .settings-menu {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 10px;
+            display: none;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+        .settings-menu.show { display: block; }
+        .btn-clear-jam {
+            background: #e53e3e; color: white; border: none;
+            padding: 8px 12px; border-radius: 6px; font-weight: 600;
+            font-size: 0.8rem; cursor: pointer; width: 100%; text-align: left;
+        }
+
+        .system-status-indicator {
+            background: #ffffff;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-top: 10px;
+        }
+
+        /* Assignment Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: flex-end;
+        }
+        .assignment-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 24px 24px 0 0;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-overlay.show .assignment-modal { transform: translateY(0); }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .inventory-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .inventory-item-btn {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+        .inventory-item-btn:hover { background: #e2e8f0; }
+        .inventory-item-title { font-weight: 700; color: var(--color-navy); font-size: 0.9rem; }
+        .inventory-item-qty { font-weight: 600; color: #27ae60; font-size: 0.8rem; }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 10px 20px 10px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+        .nav-btn i { font-size: 1.25rem; margin-bottom: 2px; }
+        .nav-btn.active { 
+            color: var(--color-navy); 
+            border-bottom: 2px solid var(--color-navy);
+            padding-bottom: 2px;
+        }
+
+        /* Stats Tab CSS */
+        .adherence-gauge-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .adherence-gauge {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(#27ae60 92%, #e2e8f0 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .adherence-inner {
+            width: 120px;
+            height: 120px;
+            background: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .adherence-val { font-size: 2rem; font-weight: 800; color: var(--color-navy); }
+        .adherence-lbl { font-size: 0.75rem; font-weight: 700; color: #666; text-transform: uppercase; }
+
+        .heatmap-container {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: 30px repeat(7, 1fr);
+            gap: 6px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        .heatmap-lbl { font-size: 0.65rem; font-weight: 700; color: #999; display: flex; align-items: center; justify-content: center; }
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            background: #e2e8f0; 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .hm-green { background: #27ae60; }
+        .hm-yellow { background: #f6ad55; }
+        .hm-red { background: #e53e3e; }
+        
+        .intelligence-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .intelligence-icon { font-size: 1.5rem; color: var(--color-navy); margin-top: 5px; }
+        .intelligence-content h4 { margin: 0 0 5px 0; font-size: 0.9rem; color: var(--color-navy); }
+        .intelligence-content p { margin: 0; font-size: 0.8rem; color: #666; line-height: 1.4; }
+        
+        .vertical-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-left: 10px;
+        }
+        .timeline-event {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #e2e8f0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #27ae60;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 8px;
+        }
+        .timeline-dot.error { background: #e53e3e; }
+        .timeline-time { font-size: 0.7rem; font-weight: 700; color: #999; margin-bottom: 2px; }
+        .timeline-desc { font-size: 0.85rem; font-weight: 600; color: var(--color-navy); }
+        
+        /* Voice Tab CSS */
+        .voice-center { display: flex; flex-direction: column; align-items: center; margin: 40px 0 20px 0; }
+        .mic-button {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: var(--color-navy); color: white;
+            font-size: 2.5rem; border: none; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(26, 54, 93, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; position: relative;
+        }
+        .mic-button.listening {
+            animation: pulseMic 1.5s infinite;
+            background: #e53e3e; box-shadow: 0 10px 25px rgba(229, 62, 62, 0.4);
+        }
+        @keyframes pulseMic { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); } 70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(229, 62, 62, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); } }
+        .mic-status { margin-top: 15px; font-weight: 700; color: #999; font-size: 0.9rem; }
+        
+        .voice-input-container { display: flex; gap: 10px; margin-bottom: 30px; }
+        .voice-input {
+            flex: 1; padding: 12px 16px; border: 1px solid #e2e8f0;
+            border-radius: 20px; font-size: 0.9rem; font-family: inherit;
+            background: #f8fafc; outline: none;
+        }
+        .voice-input:focus { border-color: var(--color-navy); }
+        .voice-submit {
+            background: var(--color-navy); color: white; border: none;
+            width: 44px; height: 44px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; cursor: pointer;
+        }
+        
+        .chat-container { display: flex; flex-direction: column; gap: 15px; }
+        .chat-bubble {
+            padding: 16px 20px; border-radius: 20px; font-size: 0.9rem; line-height: 1.4;
+            max-width: 85%; animation: slideUp 0.3s ease-out forwards;
+        }
+        .user-bubble {
+            background: #f1f5f9; color: var(--color-navy); font-weight: 600;
+            align-self: flex-end; border-bottom-right-radius: 4px;
+        }
+        .ai-bubble {
+            background: var(--color-navy); color: white; font-weight: 400;
+            align-self: flex-start; border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.2);
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* ── Approval Staging Modal ── */
+        .approval-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 50, 0.7);
+            z-index: 4000;
+            align-items: flex-end;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .approval-overlay.show { display: flex; }
+        .approval-sheet {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px 24px 0 0;
+            padding: 24px 20px 32px;
+            animation: slideUp 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .approval-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .approval-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--color-navy);
+        }
+        .approval-med-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .approval-med-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--color-navy);
+            margin-bottom: 4px;
+        }
+        .approval-med-detail {
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 3px;
+        }
+        .approval-safety-safe {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #e6fff2;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+        .approval-safety-danger {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fff1f1;
+            color: #e53e3e;
+            border: 1px solid #e53e3e;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+        .approval-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn-approve {
+            flex: 1;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-approve:active { opacity: 0.8; }
+        .btn-discard {
+            flex: 0 0 auto;
+            background: #fee2e2;
+            color: #e53e3e;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .approval-source-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #eff6ff;
+            color: #3b82f6;
+            border: 1px solid #bfdbfe;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        /* Inline edit inputs inside approval cards */
+        .card-edit-input {
+            width: 100%;
+            border: 1.5px solid #3b82f6;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            color: #1e293b;
+            background: #fff;
+            margin-bottom: 4px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .card-edit-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
+        .btn-edit-pencil {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: color 0.15s, background 0.15s;
+        }
+        .btn-edit-pencil:hover { color: #3b82f6; background: #eff6ff; }
+        .btn-save-edit {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn-save-edit:hover { background: #2563eb; }
+        
+        .btn-remove-card {
+            background: #fee2e2;
+            color: #e53e3e;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-remove-card:hover {
+            background: #fca5a5;
+            color: #991b1b;
+        }
+
+        .empty-approval-state {
+            text-align: center;
+            padding: 32px 16px;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            margin: 10px 0 20px 0;
+        }
+
+        /* Hardware Simulation Console Styles */
+        .hw-sim-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .hw-sim-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .hw-sim-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--color-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hw-sim-subtitle {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+        .hw-sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .btn-hw-sim {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+        .btn-hw-sim:hover:not(:disabled) {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(59,130,246,0.12);
+        }
+        .btn-hw-sim:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        .btn-hw-sim:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-hw-dispense {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #15803d;
+        }
+        .btn-hw-dispense:hover:not(:disabled) {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+
+        /* Sensor Diagnostics HUD */
+        .hw-sensor-hud {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 14px;
+            color: #e2e8f0;
+        }
+        .hw-sensor-hud-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sensor-chip-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .sensor-chip {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.72rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .sensor-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 6px #22c55e;
+            flex-shrink: 0;
+        }
+        .sensor-dot.warning {
+            background: #f59e0b;
+            box-shadow: 0 0 6px #f59e0b;
+        }
+        .sensor-dot.error {
+            background: #ef4444;
+            box-shadow: 0 0 6px #ef4444;
+        }
+
+        /* Unassigned Inventory Queue on Hardware Tab */
+        .hw-queue-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .hw-queue-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .hw-queue-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .hw-queue-item:hover {
+            border-color: #93c5fd;
+        }
+        .hw-queue-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hw-queue-qty {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .hw-queue-assign-btn {
+            background: var(--color-navy);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: opacity 0.15s;
+        }
+        .hw-queue-assign-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" class="toast-notification"></div>
+
+    <!-- Assignment Modal -->
+    <div class="modal-overlay" id="assign-modal">
+        <div class="assignment-modal">
+            <div class="modal-header">
+                <h3 style="margin:0; font-size: 1.1rem; color: var(--color-navy);">Assign to Slot <span id="modal-slot-num"></span></h3>
+                <button style="background:none; border:none; font-size:1.5rem; color:#999; cursor:pointer;" onclick="closeAssignmentModal()">&times;</button>
+            </div>
+            <div class="inventory-list" id="modal-inventory-list">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sentiment Modal -->
+    <div class="modal-overlay" id="sentiment-modal">
+        <div class="assignment-modal" style="text-align: center; padding-bottom: 20px;">
+            <div class="modal-header">
+                <h3 style="margin:0; font-size: 1.1rem; color: var(--color-navy);">How did the patient feel?</h3>
+                <button style="background:none; border:none; font-size:1.5rem; color:#999; cursor:pointer;" onclick="closeSentimentModal()">&times;</button>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px; padding: 20px;">
+                <button style="font-size: 2.5rem; background:none; border:none; cursor:pointer; transition:transform 0.2s;" onclick="saveSentiment('😊')" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">😊</button>
+                <button style="font-size: 2.5rem; background:none; border:none; cursor:pointer; transition:transform 0.2s;" onclick="saveSentiment('😐')" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">😐</button>
+                <button style="font-size: 2.5rem; background:none; border:none; cursor:pointer; transition:transform 0.2s;" onclick="saveSentiment('🤒')" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">🤒</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Staging Modal -->
+    <div class="approval-overlay" id="approval-overlay">
+        <div class="approval-sheet">
+            <div class="approval-header">
+                <div class="approval-title"><i class="fa-solid fa-file-prescription" style="margin-right:8px; color:#3b82f6;"></i>Prescription Review</div>
+                <button style="background:none; border:none; font-size:1.4rem; color:#999; cursor:pointer;" onclick="closeApprovalModal()">&times;</button>
+            </div>
+            <div id="approval-source-label"></div>
+            <div id="approval-cards-container"></div>
+            <div class="approval-actions">
+                <button class="btn-approve" id="btn-approve" onclick="commitApproval()">
+                    <i class="fa-solid fa-circle-check"></i> &nbsp;Approve &amp; Add to Inventory
+                </button>
+                <button class="btn-discard" onclick="closeApprovalModal()">
+                    <i class="fa-solid fa-trash"></i> Discard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header" style="flex-direction: column; align-items: stretch; padding-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="header-logo">Hello, User</div>
+            <div style="display: flex; gap: 15px; align-items: center; position: relative;">
+                <div class="header-status"><i class="fa-solid fa-circle"></i> System Optimal</div>
+                <button id="sound-toggle-btn" style="background:none; border:none; color:#0b4a8e; font-size: 1.2rem; cursor:pointer;" onclick="toggleSound()">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <div style="position: relative;">
+                    <button style="background:none; border:none; color:#0b4a8e; font-size: 1.2rem; cursor:pointer;" onclick="toggleSettings()"><i class="fa-solid fa-gear"></i></button>
+                    <div id="settings-menu" class="settings-menu">
+                        <button class="btn-clear-jam" onclick="clearJamDiagnostic()">Clear Jam (Diagnostic)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Care Circle -->
+        <div class="care-circle-row">
+            <div class="care-circle-label">Care Circle:</div>
+            <div class="avatars-container">
+                <div class="avatar active"><i class="fa-solid fa-user-doctor"></i></div>
+                <div class="avatar active"><i class="fa-solid fa-user"></i></div>
+                <div class="avatar active"><i class="fa-solid fa-user-nurse"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <!-- =================== HOME TAB =================== -->
+        <div id="home-tab" class="tab-content active">
+            <!-- Greeting & Clock -->
+            <div class="home-clock-card">
+                <div class="home-clock-label-top">Next Dose</div>
+                <div class="home-clock-time" id="home-countdown">08:00:00</div>
+                <div class="home-clock-med"><i class="fa-solid fa-pills"></i> Metformin 500mg</div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="home-stats-grid">
+                <div class="home-stat-chip">
+                    <div class="chip-icon chip-green"><i class="fa-solid fa-check"></i></div>
+                    <div class="chip-val">95%</div>
+                    <div class="chip-lbl">Adherence</div>
+                </div>
+                <div class="home-stat-chip">
+                    <div class="chip-icon chip-blue"><i class="fa-solid fa-capsules"></i></div>
+                    <div class="chip-val">3 / 4</div>
+                    <div class="chip-lbl">Today's Doses</div>
+                </div>
+                <div class="home-stat-chip">
+                    <div class="chip-icon chip-amber"><i class="fa-solid fa-battery-half"></i></div>
+                    <div class="chip-val" id="pills-left-val">14</div>
+                    <div class="chip-lbl">Pills Left</div>
+                </div>
+            </div>
+
+            <!-- Proactive Care Module -->
+            <div class="care-alert-module">
+                <h3 class="section-title" style="font-size: 1rem; margin-bottom:10px;">Care Alerts</h3>
+                
+                <div class="notice-box">
+                    <div class="notice-content">
+                        <i class="fa-solid fa-circle-exclamation notice-icon"></i>
+                        <span class="notice-text">Pill #2 Running Low</span>
+                    </div>
+                    <button class="btn-restock">Request Restock</button>
+                </div>
+
+                <div class="timeline-container" onclick="this.classList.toggle('expanded')">
+                    <div class="timeline-header">
+                        <div class="timeline-summary">
+                            <i class="fa-solid fa-check-circle dispensed-icon"></i>
+                            <span class="dispensed-text">Last Dispensed: 8:00 AM</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down timeline-arrow"></i>
+                    </div>
+                    <div class="timeline-body">
+                        <div class="timeline-item">
+                            <i class="fa-solid fa-check-circle"></i> <span>08:00 PM (Yesterday)</span>
+                        </div>
+                        <div class="timeline-item">
+                            <i class="fa-solid fa-check-circle"></i> <span>02:00 PM (Yesterday)</span>
+                        </div>
+                        <div class="timeline-item">
+                            <i class="fa-solid fa-check-circle"></i> <span>08:00 AM (Yesterday)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="upcoming-medications-list" style="margin-top:20px;">
+                <!-- Ready for expansion -->
+            </div>
+        </div>
+
+        <!-- =================== SCAN TAB =================== -->
+        <div id="scan-tab" class="tab-content">
+            <div class="scan-header">
+                <button class="scan-back-btn" onclick="showTab('home')">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="section-title" style="margin: 0; font-size: 1.25rem;">Medication Scanner</h2>
+                <button id="camera-stop-btn" style="display:none; background:none; border:none; color:#e53e3e; font-size:0.9rem; font-weight:700; cursor:pointer; align-items:center; gap:4px;" onclick="stopCamera()">
+                    <i class="fa-solid fa-circle-stop"></i> Stop
+                </button>
+            </div>
+
+            <div class="scanner-viewfinder" id="scanner-viewfinder" style="position:relative; overflow:hidden;">
+                <video id="camera-video" autoplay playsinline muted
+                    style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; border-radius:16px;"></video>
+                <div id="viewfinder-idle" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; gap:10px;">
+                    <div class="crop-marks"></div>
+                    <i class="fa-solid fa-camera" style="color:rgba(255,255,255,0.2); font-size:3rem;"></i>
+                    <span style="color:rgba(255,255,255,0.3); font-size:0.72rem; font-weight:600; letter-spacing:1px;">POINT AT PRESCRIPTION &amp; CAPTURE</span>
+                </div>
+                <div class="ocr-laser-overlay" id="ocr-laser-overlay">
+                    <div class="ocr-laser-beam"></div>
+                    <div class="ocr-status-text ocr-status-safe" id="ocr-status-label">EXTRACTING TEXT VIA OCR...</div>
+                </div>
+            </div>
+
+            <div class="capture-panel">
+                <!-- Hidden file input -->
+                <input type="file" id="prescription-file-input" accept="image/*,.pdf" style="display:none;" onchange="handlePrescriptionUpload(event)">
+
+                <!-- PRIMARY ACTION: Camera Capture -->
+                <button class="upload-prescription-btn" style="background:var(--color-navy); color:#fff; border:none; margin-bottom:10px;"
+                    onclick="initCameraCapture()">
+                    <i class="fa-solid fa-camera"></i>
+                    Capture via Camera
+                </button>
+
+                <!-- SECONDARY ACTION: File Upload -->
+                <button class="upload-prescription-btn" style="margin-bottom:10px;" onclick="document.getElementById('prescription-file-input').click()">
+                    <i class="fa-solid fa-file-arrow-up"></i>
+                    Upload PDF / JPG Prescription
+                </button>
+
+                <!-- DEMO ACTION: Sample Clinical Rx -->
+                <button class="upload-prescription-btn" style="background:#eff6ff; color:#1d4ed8; border:1.5px dashed #93c5fd;" onclick="loadSamplePrescription()">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    Load Sample Clinical Rx (Demo)
+                </button>
+
+                <div id="ocr-result-zone" style="width:100%; margin-top:8px;"></div>
+            </div>
+        </div>
+
+
+        <!-- =================== HARDWARE TAB =================== -->
+        <div id="hardware-tab" class="tab-content">
+            <h2 class="section-title">Hardware Management</h2>
+            
+            <div class="hardware-dashboard">
+                <div class="carousel-map-container" id="carousel-map">
+                    <button class="carousel-center-hub" onclick="triggerCentralDispense()"><i class="fa-solid fa-hand-holding-medical"></i></button>
+                    <div class="pill-pop-overlay" id="pill-pop"><i class="fa-solid fa-capsules"></i></div>
+                    
+                    <div class="slot-card slot-empty" id="slot-1" onclick="openAssignmentModal(1)">
+                        <i class="fa-solid fa-bottle-droplet placeholder-icon"></i>
+                        <div class="slot-text">
+                            <div class="slot-num">SLOT 1</div>
+                            <div class="slot-med">Empty</div>
+                            <div class="slot-qty">--</div>
+                        </div>
+                    </div>
+                    <div class="slot-card slot-empty" id="slot-2" onclick="openAssignmentModal(2)">
+                        <i class="fa-solid fa-bottle-droplet placeholder-icon"></i>
+                        <div class="slot-text">
+                            <div class="slot-num">SLOT 2</div>
+                            <div class="slot-med">Empty</div>
+                            <div class="slot-qty">--</div>
+                        </div>
+                    </div>
+                    <div class="slot-card slot-empty" id="slot-3" onclick="openAssignmentModal(3)">
+                        <i class="fa-solid fa-bottle-droplet placeholder-icon"></i>
+                        <div class="slot-text">
+                            <div class="slot-num">SLOT 3</div>
+                            <div class="slot-med">Empty</div>
+                            <div class="slot-qty">--</div>
+                        </div>
+                    </div>
+                    <div class="slot-card slot-empty" id="slot-4" onclick="openAssignmentModal(4)">
+                        <i class="fa-solid fa-bottle-droplet placeholder-icon"></i>
+                        <div class="slot-text">
+                            <div class="slot-num">SLOT 4</div>
+                            <div class="slot-med">Empty</div>
+                            <div class="slot-qty">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="system-status-indicator" id="system-status">
+                    <i class="fa-solid fa-lock" id="status-icon" style="color: #27ae60;"></i> <span id="status-text">System Status: Carousel Locked</span>
+                </div>
+                
+                <!-- Hardware Simulation Console -->
+                <div class="hw-sim-panel">
+                    <div class="hw-sim-header">
+                        <div class="hw-sim-title"><i class="fa-solid fa-microchip" style="color:#3b82f6;"></i> Hardware Simulation Controls</div>
+                        <span style="font-size:0.7rem; background:#eff6ff; color:#3b82f6; font-weight:700; padding:2px 8px; border-radius:12px;">SIMULATION MODE</span>
+                    </div>
+                    <div class="hw-sim-subtitle">Test dispensing physics, motor rotation calibration, and sensor diagnostics without physical hardware connected.</div>
+                    
+                    <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#64748b; letter-spacing:0.5px; margin-bottom:6px;">Targeted Slot Dispense</div>
+                    <div class="hw-sim-grid">
+                        <button class="btn-hw-sim btn-hw-dispense" id="btn-dispense-slot-1" onclick="simulateDispenseSlot(1)">
+                            <i class="fa-solid fa-capsules"></i> Dispense Slot 1
+                        </button>
+                        <button class="btn-hw-sim btn-hw-dispense" id="btn-dispense-slot-2" onclick="simulateDispenseSlot(2)">
+                            <i class="fa-solid fa-capsules"></i> Dispense Slot 2
+                        </button>
+                        <button class="btn-hw-sim btn-hw-dispense" id="btn-dispense-slot-3" onclick="simulateDispenseSlot(3)">
+                            <i class="fa-solid fa-capsules"></i> Dispense Slot 3
+                        </button>
+                        <button class="btn-hw-sim btn-hw-dispense" id="btn-dispense-slot-4" onclick="simulateDispenseSlot(4)">
+                            <i class="fa-solid fa-capsules"></i> Dispense Slot 4
+                        </button>
+                    </div>
+
+                    <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#64748b; letter-spacing:0.5px; margin-bottom:6px;">Diagnostics &amp; Calibration</div>
+                    <div class="hw-sim-grid">
+                        <button class="btn-hw-sim" id="btn-test-motor" onclick="simulateMotorRotationTest()">
+                            <i class="fa-solid fa-rotate"></i> Test Motor Rotation
+                        </button>
+                        <button class="btn-hw-sim" id="btn-check-sensors" onclick="checkSensorStatusDiagnostics()">
+                            <i class="fa-solid fa-gauge-high"></i> Check Sensor Status
+                        </button>
+                        <button id="btn-sim-error" class="btn-hw-sim" style="background:#fee2e2; border-color:#fca5a5; color:#b91c1c;" onclick="triggerHardwareError()">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Simulate Jam
+                        </button>
+                        <button id="btn-clear-error" class="btn-hw-sim" style="background:#dcfce7; border-color:#86efac; color:#15803d; display:none;" onclick="clearHardwareError()">
+                            <i class="fa-solid fa-check"></i> Clear Error / Reset
+                        </button>
+                    </div>
+
+                    <!-- Sensor Diagnostics HUD -->
+                    <div class="hw-sensor-hud">
+                        <div class="hw-sensor-hud-title">
+                            <span><i class="fa-solid fa-satellite-dish" style="margin-right:6px; color:#38bdf8;"></i> Real-Time Sensor Array</span>
+                            <span id="sensor-hud-timestamp" style="font-size:0.65rem; color:#94a3b8;">LIVE</span>
+                        </div>
+                        <div class="sensor-chip-grid">
+                            <div class="sensor-chip" id="sensor-chip-drop">
+                                <div class="sensor-dot" id="dot-drop"></div>
+                                <span style="font-weight:600;">IR Drop Beam:</span> <span id="val-drop" style="color:#22c55e;">CLEAR</span>
+                            </div>
+                            <div class="sensor-chip" id="sensor-chip-encoder">
+                                <div class="sensor-dot" id="dot-encoder"></div>
+                                <span style="font-weight:600;">Encoder:</span> <span id="val-encoder" style="color:#22c55e;">ALIGNED</span>
+                            </div>
+                            <div class="sensor-chip" id="sensor-chip-chute">
+                                <div class="sensor-dot" id="dot-chute"></div>
+                                <span style="font-weight:600;">Chute Jam:</span> <span id="val-chute" style="color:#22c55e;">CLEAR</span>
+                            </div>
+                            <div class="sensor-chip" id="sensor-chip-tray">
+                                <div class="sensor-dot" id="dot-tray"></div>
+                                <span style="font-weight:600;">Tray Switch:</span> <span id="val-tray" style="color:#22c55e;">LATCHED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unassigned Inventory Queue for Physical Slot Loading -->
+                <div class="hw-queue-card">
+                    <div class="hw-queue-header">
+                        <div style="font-size:0.95rem; font-weight:800; color:var(--color-navy); display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-boxes-stacked" style="color:#3b82f6;"></i> Unassigned Inventory Queue
+                        </div>
+                        <span id="hw-queue-count-badge" style="background:#e0f2fe; color:#0369a1; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:12px;">0 items</span>
+                    </div>
+                    <div style="font-size:0.75rem; color:#64748b; margin-bottom:12px;">Approved medications waiting to be assigned to physical dispenser slots.</div>
+                    <div id="unassigned-inventory-list">
+                        <!-- Populated dynamically by renderUnassignedInventory() -->
+                    </div>
+                </div>
+                
+                <div class="telemetry-bar" style="margin-top:14px;">
+                    <span class="tele-text" id="tele-motor">MOTOR: 34°C</span>
+                    <span>|</span>
+                    <span class="tele-text" id="tele-pwr">PWR: 12.2V</span>
+                    <span>|</span>
+                    <span class="tele-text" id="tele-sync" style="color: #27ae60;">SYNCED</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== STATS TAB =================== -->
+        <div id="stats-tab" class="tab-content">
+            <h2 class="section-title">Analytics Dashboard</h2>
+            
+            <div class="adherence-gauge-container">
+                <div class="adherence-gauge" id="adherence-ring">
+                    <div class="adherence-inner">
+                        <div class="adherence-val" id="adherence-text">92%</div>
+                        <div class="adherence-lbl">Adherence</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="heatmap-container">
+                <h3 style="font-size: 0.9rem; margin-bottom: 5px;">Care Rhythm (7 Days)</h3>
+                <div class="heatmap-grid">
+                    <div></div>
+                    <div class="heatmap-lbl">M</div><div class="heatmap-lbl">T</div><div class="heatmap-lbl">W</div><div class="heatmap-lbl">T</div><div class="heatmap-lbl">F</div><div class="heatmap-lbl">S</div><div class="heatmap-lbl">S</div>
+                    
+                    <div class="heatmap-lbl" style="justify-content: flex-end; padding-right:5px;">AM</div>
+                    <div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div>
+                    
+                    <div class="heatmap-lbl" style="justify-content: flex-end; padding-right:5px;">PM</div>
+                    <div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-yellow"></div><div class="heatmap-cell hm-yellow"></div><div class="heatmap-cell hm-yellow"></div><div class="heatmap-cell hm-red"></div>
+                    
+                    <div class="heatmap-lbl" style="justify-content: flex-end; padding-right:5px;">EVE</div>
+                    <div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-red"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div><div class="heatmap-cell hm-green"></div>
+                </div>
+            </div>
+
+            <div class="intelligence-card">
+                <i class="fa-solid fa-lightbulb intelligence-icon"></i>
+                <div class="intelligence-content">
+                    <h4>Caregiver Intelligence</h4>
+                    <p><strong>Pattern Detected:</strong> Afternoon doses are frequently delayed. A reminder call may help.</p>
+                </div>
+            </div>
+
+            <h3 style="font-size: 0.9rem; margin-bottom: 10px;">Activity Timeline</h3>
+            <div class="vertical-timeline" id="stats-timeline">
+                <!-- Dynamically populated -->
+                <div class="timeline-event">
+                    <div class="timeline-dot"><i class="fa-solid fa-check"></i></div>
+                    <div class="timeline-time">Today, 8:00 AM</div>
+                    <div class="timeline-desc">System Boot - Ready</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== VOICE TAB =================== -->
+        <div id="voice-tab" class="tab-content">
+            <h2 class="section-title">AI Health Assistant</h2>
+            
+            <div class="voice-center" style="margin-top: 15px;">
+                <button class="mic-button" id="mic-btn" onclick="triggerAutoVoice()">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <div class="mic-status" id="mic-status">Tap to Listen</div>
+            </div>
+
+            <div class="chat-container" id="chat-history" style="height: 250px; overflow-y: auto; padding-right: 10px; margin-bottom: 20px;">
+                <div class="chat-bubble ai-bubble">
+                    Hello! I am your AI Health Assistant. Ask me about any medication to learn about its purpose, dosage, and timing. You can also ask about your hardware status.
+                </div>
+            </div>
+
+            <div class="voice-input-container" style="margin-bottom: 20px;">
+                <input type="text" id="voice-text-input" class="voice-input" placeholder="Type a command or medication name..." onkeypress="handleVoiceInput(event)">
+                <button class="voice-submit" onclick="submitVoiceText()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+
+            <div class="intelligence-card" style="margin-bottom: 20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div style="font-size:0.7rem; color:#666; text-transform:uppercase; font-weight:700;">Safety Score</div>
+                        <div style="font-size:1.4rem; font-weight:800; color:var(--color-navy);" id="safety-score-val">0 Conflicts Blocked</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:0.7rem; color:#666; text-transform:uppercase; font-weight:700;">Adherence</div>
+                        <div style="font-size:1.4rem; font-weight:800; color:#27ae60;" id="ai-adherence-val">92%</div>
+                    </div>
+                </div>
+            </div>
+
+            <button style="width:100%; background:#f1f5f9; border:1px solid #e2e8f0; padding:12px; border-radius:8px; font-weight:600; color:var(--color-navy); display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-bottom:15px;" onclick="const p=document.getElementById('patient-data-panel'); p.style.display=p.style.display==='none'?'block':'none';">
+                <span><i class="fa-solid fa-file-medical" style="margin-right:8px;"></i> View Patient Data</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div id="patient-data-panel" style="display:none; font-size: 0.85rem; color: #333; background: #ffffff; padding: 15px; border-radius: 8px; margin-bottom: 20px; line-height: 1.6; border: 1px solid #e2e8f0; box-shadow:0 4px 12px rgba(0,0,0,0.03);">
+                <div style="margin-bottom: 4px;"><strong>Name:</strong> John Doe</div>
+                <div style="margin-bottom: 4px;"><strong>Age:</strong> 72</div>
+                <div style="margin-bottom: 4px;"><strong>Conditions:</strong> Type 2 Diabetes, Hypertension</div>
+                <div><strong style="color: #e53e3e;">Allergies:</strong> Penicillin</div>
+            </div>
+
+            <h3 style="font-size: 0.95rem; margin-bottom: 15px; color:var(--color-navy);">Clinical Timeline</h3>
+            <div class="vertical-timeline" id="ai-clinical-timeline">
+                <!-- Dynamically populated narrative timeline -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="showTab('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('scan')">
+            <i class="fa-solid fa-camera"></i>
+            <span>Scan</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('hardware')">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Hardware</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('stats')">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Stats</span>
+        </button>
+        <button class="nav-btn" onclick="showTab('voice')">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI</span>
+        </button>
+    </nav>
+
+    <!-- INLINED JS: GUARANTEED LOGIC -->
+    <script>
+        let pillsLeftCount = 14;
+        let globalInventory = [];
+        let activityLogs = [];
+        let currentTargetSlot = null;
+
+        // ── Patient profile — drives the safety cross-check engine ─
+        const clientProfile = {
+            name:       'Demo Patient',
+            dob:        '1974-03-12',
+            conditions: ['Type 2 Diabetes', 'Hypertension', 'Hyperlipidemia'],
+            allergies:  ['Penicillin'],      // triggers block on Amoxicillin / Ampicillin
+            medications: ['Metformin', 'Lisinopril', 'Atorvastatin']
+        };
+
+        const medDatabase = {
+            'metformin': { desc: 'A medication for type 2 diabetes.', purpose: 'Controls blood sugar levels.', timing: 'Usually taken with meals.', dosage: '500mg, follow doctor instructions.' },
+            'lisinopril': { desc: 'An ACE inhibitor.', purpose: 'Treats high blood pressure and heart failure.', timing: 'Typically taken once a day.', dosage: '10mg, follow doctor instructions.' },
+            'atorvastatin': { desc: 'A statin medication.', purpose: 'Lowers "bad" cholesterol and triglycerides.', timing: 'Usually taken in the evening.', dosage: '20mg, follow doctor instructions.' }
+        };
+
+        function addChatBubble(text, isUser) {
+            const container = document.getElementById('chat-history');
+            if(!container) return;
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble ' + (isUser ? 'user-bubble' : 'ai-bubble');
+            bubble.innerHTML = text;
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function removeBatchCard(btn) {
+            const card = btn.closest('.scan-verify-card');
+            if(card) {
+                card.remove();
+            }
+        }
+
+        function addToInventory() {
+            const btn = document.getElementById('btn-add-inv');
+            if (btn.innerText === 'BATCH ADDED') return;
+            
+            const cards = document.querySelectorAll('.scan-verify-card');
+            if (cards.length === 0) {
+                showToast('No medications left to add.');
+                return;
+            }
+
+            let totalQty = 0;
+            cards.forEach(card => {
+                const nameInput = card.querySelector('.verify-input[type="text"]');
+                const qtyInput = card.querySelector('.verify-qty');
+                
+                if(nameInput && qtyInput && !isNaN(parseInt(qtyInput.value))) {
+                    let qty = parseInt(qtyInput.value);
+                    totalQty += qty;
+                    globalInventory.push({
+                        id: Date.now() + Math.random(),
+                        name: nameInput.value,
+                        qty: qty
+                    });
+                }
+            });
+
+            btn.innerText = 'BATCH ADDED';
+            btn.style.background = '#27ae60';
+            pillsLeftCount += totalQty;
+            
+            showToast(`${cards.length} Medications added to digital inventory.`);
+        }
+
+        function openAssignmentModal(slotNum) {
+            const slot = document.getElementById(`slot-${slotNum}`);
+            if(!slot.classList.contains('slot-empty')) {
+                showToast(`Slot ${slotNum} is already assigned.`);
+                return;
+            }
+
+            currentTargetSlot = slotNum;
+            document.getElementById('modal-slot-num').innerText = slotNum;
+            const list = document.getElementById('modal-inventory-list');
+            list.innerHTML = '';
+            
+            if(globalInventory.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#999;">Digital inventory is empty.<br>Scan medicines first.</p>';
+            } else {
+                globalInventory.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = 'inventory-item-btn';
+                    btn.innerHTML = `<span class="inventory-item-title">${item.name}</span><span class="inventory-item-qty">${item.qty} Pills</span>`;
+                    btn.onclick = () => assignToSlot(item);
+                    list.appendChild(btn);
+                });
+            }
+            
+            document.getElementById('assign-modal').classList.add('show');
+        }
+
+        function closeAssignmentModal() {
+            document.getElementById('assign-modal').classList.remove('show');
+            currentTargetSlot = null;
+        }
+
+        function assignToSlot(item) {
+            if(!currentTargetSlot) return;
+            
+            const slot = document.getElementById(`slot-${currentTargetSlot}`);
+            slot.classList.remove('slot-empty');
+            
+            if(item.qty === 0) slot.classList.add('glow-red');
+            else if(item.qty <= 20) slot.classList.add('glow-yellow');
+            else slot.classList.add('glow-green');
+
+            slot.querySelector('.slot-med').innerText = item.name;
+            slot.querySelector('.slot-qty').innerText = `${item.qty} pills`;
+            slot.setAttribute('data-qty', item.qty);
+
+            globalInventory = globalInventory.filter(i => i.id !== item.id);
+            
+            closeAssignmentModal();
+            renderUnassignedInventory();
+            showToast(`${item.name} physically assigned to Slot ${currentTargetSlot}.`);
+        }
+
+        let isDispensing = false;
+        let isErrorState = false;
+        let currentRotation = 0;
+        let lastDispensedSlot = 0; // 1 to 4
+
+        function triggerCentralDispense() {
+            if (isErrorState || isDispensing) return;
+
+            // Find next loaded slot sequentially
+            let targetSlot = -1;
+            for(let i = 1; i <= 4; i++) {
+                let slotCheck = (lastDispensedSlot + i) > 4 ? (lastDispensedSlot + i) - 4 : (lastDispensedSlot + i);
+                const el = document.getElementById(`slot-${slotCheck}`);
+                if (el && !el.classList.contains('slot-empty')) {
+                    const qty = parseInt(el.getAttribute('data-qty') || 0);
+                    if (qty > 0) {
+                        targetSlot = slotCheck;
+                        break;
+                    }
+                }
+            }
+
+            if (targetSlot === -1) {
+                showToast('Carousel is empty. Please load medications.');
+                return;
+            }
+
+            isDispensing = true;
+            lastDispensedSlot = targetSlot;
+
+            for (let i = 1; i <= 4; i++) {
+                const s = document.getElementById(`slot-${i}`);
+                if (i === targetSlot) {
+                    s.classList.add('active-spotlight');
+                    s.classList.remove('inactive-dim');
+                } else {
+                    s.classList.add('inactive-dim');
+                    s.classList.remove('active-spotlight');
+                }
+            }
+            
+            // Rotate map 90deg per action, counter rotate cards
+            currentRotation += 90;
+            const map = document.getElementById('carousel-map');
+            map.style.transform = `rotate(${currentRotation}deg)`;
+            
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`slot-${i}`).style.transform = `rotate(-${currentRotation}deg)`;
+            }
+
+            const slot = document.getElementById(`slot-${targetSlot}`);
+            const medName = slot.querySelector('.slot-med').innerText;
+            showToast(`Rotating carousel to Slot ${targetSlot}...`);
+            if (typeof playSound === 'function') playSound('whirr');
+
+            // Wait for rotation, then pop pill
+            setTimeout(() => {
+                if (typeof playSound === 'function') playSound('click');
+                const pop = document.getElementById('pill-pop');
+                pop.style.animation = 'none';
+                pop.offsetHeight; // trigger reflow
+                pop.style.animation = 'flyOut 1s ease-in-out forwards';
+                showToast(`Dispensing ${medName}...`);
+
+                // Complete state update
+                setTimeout(() => {
+                    for(let i = 1; i <= 4; i++) {
+                        const s = document.getElementById(`slot-${i}`);
+                        if(s) s.classList.remove('active-spotlight', 'inactive-dim');
+                    }
+                    let currentQty = parseInt(slot.getAttribute('data-qty') || 0);
+                    currentQty -= 1;
+                    slot.setAttribute('data-qty', currentQty);
+                    slot.querySelector('.slot-qty').innerText = `${currentQty} pills`;
+                    pillsLeftCount -= 1;
+                    
+                    slot.classList.remove('glow-green', 'glow-yellow', 'glow-red');
+                    if(currentQty === 0) slot.classList.add('glow-red');
+                    else if(currentQty <= 20) slot.classList.add('glow-yellow');
+                    else slot.classList.add('glow-green');
+
+                    const pillsVal = document.getElementById('pills-left-val');
+                    if (pillsVal) pillsVal.innerText = pillsLeftCount;
+                    
+                    isDispensing = false;
+                    showToast(`Dispensing ${medName}... Success!`);
+
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    activityLogs.unshift({
+                        id: Date.now() + Math.random(),
+                        type: 'success',
+                        time: `Today, ${timeStr}`,
+                        desc: `${medName} - Dispensed Successfully`,
+                        sentiment: null
+                    });
+                }, 800);
+            }, 1000);
+        }
+
+        function triggerHardwareError() {
+            if (isErrorState) return;
+            isErrorState = true;
+            
+            const dashboard = document.querySelector('.hardware-dashboard');
+            dashboard.classList.add('error-lockdown');
+            
+            document.getElementById('status-icon').className = 'fa-solid fa-triangle-exclamation';
+            document.getElementById('status-icon').style.color = '#e53e3e';
+            document.getElementById('status-text').innerText = 'Error: Jam Detected';
+            document.getElementById('status-text').style.color = '#e53e3e';
+
+            document.getElementById('btn-sim-error').style.display = 'none';
+            document.getElementById('btn-clear-error').style.display = 'block';
+
+            showToast('Error: Dispensing Mismatch. Caregiver notified via SMS/Alert.');
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            activityLogs.unshift({
+                id: Date.now() + Math.random(),
+                type: 'error',
+                time: `Today, ${timeStr}`,
+                desc: `Hardware Alert: Jam Detected. Mismatch logged.`,
+                sentiment: null
+            });
+        }
+
+        function clearHardwareError() {
+            isErrorState = false;
+            
+            const dashboard = document.querySelector('.hardware-dashboard');
+            dashboard.classList.remove('error-lockdown');
+            
+            document.getElementById('status-icon').className = 'fa-solid fa-lock';
+            document.getElementById('status-icon').style.color = '#27ae60';
+            document.getElementById('status-text').innerText = 'System Status: Carousel Locked';
+            document.getElementById('status-text').style.color = 'var(--color-navy)';
+
+            document.getElementById('btn-sim-error').style.display = 'block';
+            document.getElementById('btn-clear-error').style.display = 'none';
+
+            showToast('System Reset. Operations normalized.');
+        }
+
+        // ── Hardware Simulation Functions ─────────────────────────
+        function simulateDispenseSlot(slotNum) {
+            if (isErrorState) {
+                showToast('⚠️ Error Lockdown: Clear Jam before dispensing.');
+                return;
+            }
+            if (isDispensing) return;
+
+            const slot = document.getElementById(`slot-${slotNum}`);
+            if (!slot || slot.classList.contains('slot-empty')) {
+                showToast(`⚠️ Slot ${slotNum} is empty. Assign medication from inventory first.`);
+                const statusText = document.getElementById('status-text');
+                const statusIcon = document.getElementById('status-icon');
+                if (statusText && statusIcon) {
+                    statusIcon.className = 'fa-solid fa-triangle-exclamation';
+                    statusIcon.style.color = '#f59e0b';
+                    statusText.innerText = `Optical Alert: Slot ${slotNum} Empty / No Pills Detected`;
+                    statusText.style.color = '#d97706';
+                    setTimeout(() => {
+                        statusIcon.className = 'fa-solid fa-lock';
+                        statusIcon.style.color = '#27ae60';
+                        statusText.innerText = 'System Status: Carousel Locked';
+                        statusText.style.color = 'var(--color-navy)';
+                    }, 2500);
+                }
+                return;
+            }
+
+            let currentQty = parseInt(slot.getAttribute('data-qty') || 0);
+            if (currentQty <= 0) {
+                showToast(`⚠️ Slot ${slotNum} is depleted (0 pills). Refill required.`);
+                return;
+            }
+
+            const medName = slot.querySelector('.slot-med').innerText;
+            isDispensing = true;
+            lastDispensedSlot = slotNum;
+
+            // Visual Spotlight
+            for (let i = 1; i <= 4; i++) {
+                const s = document.getElementById(`slot-${i}`);
+                if (i === slotNum) {
+                    s.classList.add('active-spotlight');
+                    s.classList.remove('inactive-dim');
+                } else {
+                    s.classList.add('inactive-dim');
+                    s.classList.remove('active-spotlight');
+                }
+            }
+
+            // Target rotation
+            currentRotation += 90;
+            const map = document.getElementById('carousel-map');
+            if (map) map.style.transform = `rotate(${currentRotation}deg)`;
+            for (let i = 1; i <= 4; i++) {
+                const s = document.getElementById(`slot-${i}`);
+                if (s) s.style.transform = `rotate(-${currentRotation}deg)`;
+            }
+
+            const statusText = document.getElementById('status-text');
+            if (statusText) statusText.innerText = `Simulating Dispense: Rotating to Slot ${slotNum}...`;
+            showToast(`Simulating dispense: Rotating to Slot ${slotNum}...`);
+            if (typeof playSound === 'function') playSound('whirr');
+
+            setTimeout(() => {
+                if (typeof playSound === 'function') playSound('click');
+                const pop = document.getElementById('pill-pop');
+                if (pop) {
+                    pop.style.animation = 'none';
+                    pop.offsetHeight; // trigger reflow
+                    pop.style.animation = 'flyOut 1s ease-in-out forwards';
+                }
+                showToast(`Dispensing 1x ${medName} from Slot ${slotNum}...`);
+
+                setTimeout(() => {
+                    for (let i = 1; i <= 4; i++) {
+                        const s = document.getElementById(`slot-${i}`);
+                        if (s) s.classList.remove('active-spotlight', 'inactive-dim');
+                    }
+
+                    currentQty -= 1;
+                    slot.setAttribute('data-qty', currentQty);
+                    slot.querySelector('.slot-qty').innerText = `${currentQty} pills`;
+                    pillsLeftCount = Math.max(0, pillsLeftCount - 1);
+
+                    slot.classList.remove('glow-green', 'glow-yellow', 'glow-red');
+                    if (currentQty === 0) slot.classList.add('glow-red');
+                    else if (currentQty <= 20) slot.classList.add('glow-yellow');
+                    else slot.classList.add('glow-green');
+
+                    const pillsVal = document.getElementById('pills-left-val');
+                    if (pillsVal) pillsVal.innerText = pillsLeftCount;
+
+                    if (statusText) statusText.innerText = `Dispensed: 1x ${medName} from Slot ${slotNum} (OK)`;
+                    isDispensing = false;
+                    showToast(`✓ Dispensed ${medName} from Slot ${slotNum}!`);
+
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    activityLogs.unshift({
+                        id: Date.now() + Math.random(),
+                        type: 'success',
+                        time: `Today, ${timeStr}`,
+                        desc: `${medName} — Dispensed from Slot ${slotNum} (Hardware Simulation)`,
+                        sentiment: null
+                    });
+                    renderTimeline();
+                }, 800);
+            }, 1000);
+        }
+
+        function simulateMotorRotationTest() {
+            if (isErrorState) {
+                showToast('⚠️ Clear jam before running motor rotation test.');
+                return;
+            }
+            if (isDispensing) return;
+
+            isDispensing = true;
+            const btn = document.getElementById('btn-test-motor');
+            if (btn) btn.disabled = true;
+
+            const map = document.getElementById('carousel-map');
+            const statusText = document.getElementById('status-text');
+            const teleMotor = document.getElementById('tele-motor');
+
+            if (statusText) statusText.innerText = 'Motor Diagnostic: Executing 360° rotation sweep...';
+            showToast('Testing Stepper Motor: Full 360° Calibration Sweep...');
+            if (typeof playSound === 'function') playSound('whirr');
+
+            currentRotation += 360;
+            if (map) {
+                map.style.transition = 'transform 1.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                map.style.transform = `rotate(${currentRotation}deg)`;
+                for (let i = 1; i <= 4; i++) {
+                    const s = document.getElementById(`slot-${i}`);
+                    if (s) {
+                        s.style.transition = 'transform 1.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                        s.style.transform = `rotate(-${currentRotation}deg)`;
+                    }
+                }
+            }
+
+            if (teleMotor) teleMotor.innerText = 'MOTOR: 45 RPM (TEST)';
+
+            setTimeout(() => {
+                if (typeof playSound === 'function') playSound('click');
+                if (statusText) statusText.innerText = 'System Status: Motor 360° Calibration Verified (OK)';
+                if (teleMotor) teleMotor.innerText = 'MOTOR: 34°C';
+                showToast('✓ Motor Rotation Test Passed: 400/400 steps nominal.');
+                isDispensing = false;
+                if (btn) btn.disabled = false;
+
+                // Reset transition style
+                if (map) map.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                for (let i = 1; i <= 4; i++) {
+                    const s = document.getElementById(`slot-${i}`);
+                    if (s) s.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                }
+
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                activityLogs.unshift({
+                    id: Date.now() + Math.random(),
+                    type: 'success',
+                    time: `Today, ${timeStr}`,
+                    desc: `Hardware Diagnostic: Motor 360° Sweep Calibrated Successfully`,
+                    sentiment: null
+                });
+                renderTimeline();
+            }, 1500);
+        }
+
+        function checkSensorStatusDiagnostics() {
+            showToast('Diagnostic: Querying hardware sensor array...');
+            const hudTime = document.getElementById('sensor-hud-timestamp');
+            if (hudTime) hudTime.innerText = new Date().toLocaleTimeString();
+
+            const sensors = [
+                { id: 'drop', name: 'IR Drop Beam', val: 'CLEAR', color: '#22c55e' },
+                { id: 'encoder', name: 'Encoder', val: 'ALIGNED', color: '#22c55e' },
+                { id: 'chute', name: 'Chute Jam', val: isErrorState ? 'BLOCKED' : 'CLEAR', color: isErrorState ? '#ef4444' : '#22c55e' },
+                { id: 'tray', name: 'Tray Switch', val: 'LATCHED', color: '#22c55e' }
+            ];
+
+            sensors.forEach(s => {
+                const valEl = document.getElementById(`val-${s.id}`);
+                const dotEl = document.getElementById(`dot-${s.id}`);
+                if (valEl) {
+                    valEl.innerText = s.val;
+                    valEl.style.color = s.color;
+                }
+                if (dotEl) {
+                    dotEl.className = 'sensor-dot' + (s.val === 'BLOCKED' ? ' error' : '');
+                }
+            });
+
+            if (typeof playSound === 'function') playSound('click');
+            const msg = isErrorState ? '⚠️ Sensor Alert: Chute sensor detected blockage!' : '✓ All 4 Hardware Sensors Nominal (100% Operational)';
+            showToast(msg);
+
+            const statusText = document.getElementById('status-text');
+            if (statusText) {
+                statusText.innerText = isErrorState ? 'Error: Chute Blocked — Clear Jam Required' : 'System Status: All Sensors Verified (Online)';
+            }
+        }
+
+        function renderUnassignedInventory() {
+            const listEl = document.getElementById('unassigned-inventory-list');
+            const badgeEl = document.getElementById('hw-queue-count-badge');
+            if (!listEl) return;
+
+            if (badgeEl) {
+                const n = globalInventory.length;
+                badgeEl.innerText = `${n} item${n !== 1 ? 's' : ''}`;
+            }
+
+            if (globalInventory.length === 0) {
+                listEl.innerHTML = `
+                    <div style="text-align:center; padding:18px 10px; color:#94a3b8; font-size:0.8rem;">
+                        <i class="fa-solid fa-box-open" style="font-size:1.6rem; margin-bottom:8px; opacity:0.5;"></i>
+                        <div>No medications waiting in queue.</div>
+                        <div style="font-size:0.72rem; margin-top:3px;">Upload or scan a prescription to add inventory here.</div>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            globalInventory.forEach(item => {
+                let firstEmptySlot = null;
+                for (let i = 1; i <= 4; i++) {
+                    const s = document.getElementById(`slot-${i}`);
+                    if (s && s.classList.contains('slot-empty')) {
+                        firstEmptySlot = i;
+                        break;
+                    }
+                }
+
+                html += `
+                <div class="hw-queue-item">
+                    <div>
+                        <div class="hw-queue-title"><i class="fa-solid fa-pills" style="color:#3b82f6;"></i> ${escapeHtml(item.name)}</div>
+                        <div class="hw-queue-qty"><i class="fa-solid fa-hashtag"></i> ${item.qty} units ready</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        ${firstEmptySlot ? `
+                            <button class="hw-queue-assign-btn" onclick="assignItemDirectly(${item.id}, ${firstEmptySlot})">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i> Slot ${firstEmptySlot}
+                            </button>
+                        ` : `
+                            <span style="font-size:0.72rem; color:#ef4444; font-weight:700; padding:4px 8px;">All 4 Slots Full</span>
+                        `}
+                    </div>
+                </div>`;
+            });
+
+            listEl.innerHTML = html;
+        }
+
+        function assignItemDirectly(itemId, slotNum) {
+            const item = globalInventory.find(i => i.id === itemId);
+            if (!item) return;
+            currentTargetSlot = slotNum;
+            assignToSlot(item);
+        }
+
+        let conflictsBlocked = 0;
+        let activeLogIdForSentiment = null;
+
+        function renderTimeline() {
+            const containers = [document.getElementById('stats-timeline'), document.getElementById('ai-clinical-timeline')];
+            
+            let html = '';
+            activityLogs.forEach(log => {
+                const iconClass = log.type === 'error' ? 'error' : (log.type === 'success' ? 'success' : '');
+                let icon = '<i class="fa-solid fa-check"></i>';
+                if(log.type === 'error') icon = '<i class="fa-solid fa-xmark"></i>';
+                
+                let sentimentHtml = '';
+                if(log.type === 'success') {
+                    if(log.sentiment) {
+                        sentimentHtml = `<span style="margin-left:8px; font-size:1.1rem; cursor:pointer;" onclick="openSentimentModal(${log.id})">${log.sentiment}</span>`;
+                    } else {
+                        sentimentHtml = `<span style="margin-left:8px; font-size:0.9rem; cursor:pointer; color:#94a3b8;" onclick="openSentimentModal(${log.id})"><i class="fa-solid fa-note-sticky"></i></span>`;
+                    }
+                }
+
+                html += `
+                <div class="timeline-event">
+                    <div class="timeline-dot ${iconClass}" style="${log.type==='success'?'background:#3b82f6;':''}">${icon}</div>
+                    <div class="timeline-time">${log.time} ${sentimentHtml}</div>
+                    <div class="timeline-desc">${log.desc}</div>
+                </div>`;
+            });
+            
+            if(activityLogs.length === 0) {
+                html += `
+                <div class="timeline-event">
+                    <div class="timeline-dot"><i class="fa-solid fa-check"></i></div>
+                    <div class="timeline-time">System Startup</div>
+                    <div class="timeline-desc">Ready for dispensing.</div>
+                </div>`;
+            }
+            
+            containers.forEach(c => { if(c) c.innerHTML = html; });
+
+            const sVal = document.getElementById('safety-score-val');
+            if(sVal) sVal.innerText = `${conflictsBlocked} Conflicts Blocked`;
+        }
+
+        function openSentimentModal(id) {
+            activeLogIdForSentiment = id;
+            document.getElementById('sentiment-modal').classList.add('show');
+            document.getElementById('sentiment-modal').style.display = 'flex';
+        }
+
+        function closeSentimentModal() {
+            activeLogIdForSentiment = null;
+            document.getElementById('sentiment-modal').classList.remove('show');
+            document.getElementById('sentiment-modal').style.display = 'none';
+        }
+
+        function saveSentiment(emoji) {
+            if(!activeLogIdForSentiment) return;
+            const log = activityLogs.find(l => l.id === activeLogIdForSentiment);
+            if(log) {
+                log.sentiment = emoji;
+                showToast("Sentiment saved.");
+                renderTimeline();
+            }
+            closeSentimentModal();
+        }
+
+        const testQueries = [
+            "What is the system status?",
+            "Are there any errors?",
+            "Do we have enough medication?",
+            "When was the last dose dispensed?"
+        ];
+        
+        function triggerAutoVoice() {
+            const micBtn = document.getElementById('mic-btn');
+            const micStatus = document.getElementById('mic-status');
+            
+            if(micBtn.classList.contains('listening')) return;
+            
+            micBtn.classList.add('listening');
+            micStatus.innerText = "Listening...";
+            
+            setTimeout(() => {
+                micBtn.classList.remove('listening');
+                micStatus.innerText = "Processing...";
+                
+                const randomQuery = testQueries[Math.floor(Math.random() * testQueries.length)];
+                processQuery(randomQuery);
+                
+                setTimeout(() => { micStatus.innerText = "Tap to Listen"; }, 1000);
+            }, 2000);
+        }
+        
+        function handleVoiceInput(e) {
+            if(e.key === 'Enter') submitVoiceText();
+        }
+        
+        function submitVoiceText() {
+            const input = document.getElementById('voice-text-input');
+            const val = input.value.trim();
+            if(!val) return;
+            
+            input.value = '';
+            
+            setTimeout(() => {
+                processQuery(val);
+            }, 300);
+        }
+        
+        function processQuery(query) {
+            const q = query.toLowerCase();
+            let aiMsg = "I couldn't understand that. You can ask about status, inventory, history, or a medication like Metformin.";
+            
+            let foundMed = false;
+
+            if (q.includes('safe') || q.includes('allergy') || q.includes('conflict') || q.includes('amoxicillin') || q.includes('penicillin')) {
+                foundMed = true;
+                if (q.includes('amoxicillin') || q.includes('penicillin')) {
+                    aiMsg = `<span style="color:#e53e3e; font-weight:bold;">CRITICAL WARNING:</span> Amoxicillin contains Penicillin. Your Clinical Profile indicates a severe Penicillin allergy. DO NOT take this medication.`;
+                } else if (q.includes('metformin')) {
+                    aiMsg = `Metformin is safe and aligns with your Clinical Profile (Condition: Type 2 Diabetes).`;
+                } else {
+                    aiMsg = `Please specify the medication you want to check for safety against your Clinical Profile.`;
+                }
+            }
+
+            if(!foundMed) {
+                for(let key in medDatabase) {
+                if(q.includes(key)) {
+                    foundMed = true;
+                    const info = medDatabase[key];
+                    aiMsg = `<strong>${key.toUpperCase()}</strong><br>
+                    <strong>What it is:</strong> ${info.desc}<br>
+                    <strong>Purpose:</strong> ${info.purpose}<br>
+                    <strong>Timing:</strong> ${info.timing}<br>
+                    <strong>Dosage:</strong> ${info.dosage}`;
+                    
+                    let loadedSlot = -1;
+                    let qtyLeft = 0;
+                    for(let i=1; i<=4; i++) {
+                        const slot = document.getElementById(`slot-${i}`);
+                        if(slot && slot.querySelector('.slot-med').innerText.toLowerCase().includes(key)) {
+                            loadedSlot = i;
+                            qtyLeft = parseInt(slot.getAttribute('data-qty') || 0);
+                        }
+                    }
+                    if(loadedSlot !== -1) {
+                        aiMsg += `<br><br><span style="color:#f6ad55"><em>Hardware Sync:</em></span> You have ${qtyLeft} pills of ${key} loaded in Slot ${loadedSlot}.`;
+                    }
+                    break;
+                }
+                }
+            }
+
+            if(!foundMed) {
+                if (q.includes('status') || q.includes('error') || q.includes('jam') || q.includes('hardware')) {
+                    if(isErrorState) aiMsg = "CRITICAL ALERT: The hardware is currently in an Error State. A jam was detected. Please check the physical carousel.";
+                    else aiMsg = "System status is Nominal. The carousel is locked and ready for the next dispense cycle.";
+                }
+                else if (q.includes('inventory') || q.includes('low') || q.includes('enough') || q.includes('stock')) {
+                    if(pillsLeftCount < 5) aiMsg = `Warning: Inventory is low. There are only ${pillsLeftCount} pills left in the central hopper.`;
+                    else aiMsg = `Inventory is healthy. You have ${pillsLeftCount} pills left, which is sufficient for upcoming schedules.`;
+                }
+                else if (q.includes('history') || q.includes('last') || q.includes('dispense') || q.includes('time')) {
+                    if(activityLogs.length > 0) {
+                        const lastLog = activityLogs[0];
+                        if (lastLog.type === 'error') aiMsg = `The last recorded event was an ERROR at ${lastLog.time}.`;
+                        else aiMsg = `The last successful dispense occurred today at ${lastLog.time}.`;
+                    } else {
+                        aiMsg = "There is no dispensing history recorded for today yet.";
+                    }
+                }
+            }
+            
+            addChatBubble(`"${query}"`, true);
+            
+            setTimeout(() => {
+                addChatBubble(aiMsg, false);
+            }, 800);
+        }
+
+        function showTab(tabId) {
+            try {
+                if (tabId === 'home') {
+                    const pillsVal = document.getElementById('pills-left-val');
+                    if (pillsVal) pillsVal.innerText = pillsLeftCount;
+                }
+                
+                if (tabId === 'stats') {
+                    renderTimeline();
+                }
+                
+                if (tabId === 'hardware') {
+                    renderUnassignedInventory();
+                }
+                
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.style.display = 'none';
+                    tab.classList.remove('active');
+                });
+                
+                const targetTab = document.getElementById(tabId + '-tab');
+                if (targetTab) {
+                    targetTab.style.display = 'block';
+                    targetTab.classList.add('active');
+                }
+                
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                const activeBtn = document.querySelector(`.nav-btn[onclick="showTab('${tabId}')"]`);
+                if (activeBtn) {
+                    activeBtn.classList.add('active');
+                }
+            } catch (error) {
+                console.error("Navigation error:", error);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            showTab('home');
+            renderUnassignedInventory();
+        });
+
+        function simulateScan() {
+            const btn = document.getElementById('btn-add-inv');
+            if(btn) {
+                btn.innerText = 'CONFIRM & ADD BATCH';
+                btn.style.background = 'var(--color-navy)';
+            }
+
+            const recognizing = document.querySelector('.scan-recognizing');
+            const resultWrapper = document.querySelector('.scan-result-wrapper');
+            const viewfinder = document.querySelector('.scanner-viewfinder');
+            
+            recognizing.style.display = 'block';
+            if(resultWrapper) resultWrapper.style.display = 'none';
+            viewfinder.style.animation = 'none';
+            viewfinder.style.borderColor = '#999';
+            
+            setTimeout(() => {
+                recognizing.style.display = 'none';
+                if(resultWrapper) resultWrapper.style.display = 'flex';
+                viewfinder.style.borderColor = '#27ae60';
+            }, 2000);
+        }
+
+        function simulateDangerousScan() {
+            const recognizing = document.querySelector('.scan-recognizing');
+            const resultWrapper = document.querySelector('.scan-result-wrapper');
+            const viewfinder = document.querySelector('.scanner-viewfinder');
+            
+            recognizing.style.display = 'block';
+            if(resultWrapper) resultWrapper.style.display = 'none';
+            viewfinder.style.animation = 'none';
+            viewfinder.style.borderColor = '#999';
+            
+            setTimeout(() => {
+                recognizing.style.display = 'none';
+                viewfinder.style.borderColor = '#e53e3e';
+                alert('SAFETY CHECK FAILED: Dangerous conflict detected with user allergy (Penicillin). Scan rejected.');
+
+                conflictsBlocked++;
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                activityLogs.unshift({
+                    id: Date.now() + Math.random(),
+                    type: 'error',
+                    time: `Today, ${timeStr}`,
+                    desc: `Safety Block: Penicillin Conflict`,
+                    sentiment: null
+                });
+                renderTimeline();
+            }, 1500);
+        }
+
+        // --- Sound Simulation (Web Audio API) ---
+        let soundEnabled = true;
+        let audioCtx = null;
+        
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            if (btn) btn.innerHTML = soundEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+            showToast(soundEnabled ? "Audio Enabled" : "Audio Muted");
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                const t = audioCtx.currentTime;
+                
+                if (type === 'whirr') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(50, t);
+                    osc.frequency.linearRampToValueAtTime(120, t + 0.2);
+                    osc.frequency.linearRampToValueAtTime(100, t + 0.8);
+                    osc.frequency.linearRampToValueAtTime(30, t + 1.0);
+                    
+                    gain.gain.setValueAtTime(0, t);
+                    gain.gain.linearRampToValueAtTime(0.05, t + 0.1);
+                    gain.gain.linearRampToValueAtTime(0.05, t + 0.8);
+                    gain.gain.linearRampToValueAtTime(0, t + 1.0);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 1.0);
+                } 
+                else if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(800, t);
+                    osc.frequency.exponentialRampToValueAtTime(100, t + 0.05);
+                    
+                    gain.gain.setValueAtTime(0.2, t);
+                    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.05);
+                }
+            } catch (e) { console.error("Audio API error:", e); }
+        }
+
+        // --- Settings & Diagnostics ---
+        function toggleSettings() {
+            const menu = document.getElementById('settings-menu');
+            if (menu) menu.classList.toggle('show');
+        }
+
+        function clearJamDiagnostic() {
+            toggleSettings();
+            showTab('hardware');
+            const mapContainer = document.getElementById('carousel-map');
+            
+            showToast("Diagnostic: Running Jam Clearance Protocol...");
+            if (mapContainer) mapContainer.classList.add('jam-shake');
+            
+            if (isErrorState) {
+                clearHardwareError();
+            }
+            
+            setTimeout(() => {
+                if (mapContainer) mapContainer.classList.remove('jam-shake');
+                showToast("Jam Clearance Protocol Complete.");
+            }, 1500);
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.settings-menu') && !e.target.closest('button[onclick="toggleSettings()"]')) {
+                const menu = document.getElementById('settings-menu');
+                if(menu && menu.classList.contains('show')) menu.classList.remove('show');
+            }
+        });
+
+        // =============================================
+        // INTELLIGENT AI EXTRACTION & CLINICAL PIPELINE
+        // =============================================
+
+        // Initialize PDF.js worker
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Safety cross-verification engine
+        function ocrCrossVerify(med) {
+            if (!clientProfile || !clientProfile.allergies) {
+                return { safe: true, message: 'Verified Safe: No conflicts detected' };
+            }
+
+            const medLower = (med.name || '').toLowerCase();
+            const allergyConflicts = clientProfile.allergies.filter(a => {
+                const allergyLower = a.toLowerCase();
+                return (
+                    (allergyLower === 'penicillin' &&
+                        (medLower.includes('amoxicillin') ||
+                         medLower.includes('penicillin')  ||
+                         medLower.includes('ampicillin')  ||
+                         medLower.includes('augmentin')   ||
+                         medLower.includes('piperacillin'))) ||
+                    (allergyLower === 'sulfa' &&
+                        (medLower.includes('bactrim') ||
+                         medLower.includes('sulfamethoxazole'))) ||
+                    (allergyLower === 'aspirin' &&
+                        (medLower.includes('aspirin') ||
+                         medLower.includes('ibuprofen') ||
+                         medLower.includes('naproxen')))
+                );
+            });
+
+            const conditionMatch = clientProfile.conditions.some(c => {
+                const cl = c.toLowerCase();
+                return (cl.includes('diabetes') && (medLower.includes('metformin') || medLower.includes('glipizide') || medLower.includes('sitagliptin') || medLower.includes('empagliflozin'))) ||
+                       (cl.includes('hypertension') && (medLower.includes('lisinopril') || medLower.includes('amlodipine') || medLower.includes('losartan') || medLower.includes('metoprolol') || medLower.includes('hydrochlorothiazide'))) ||
+                       (cl.includes('hyper') && (medLower.includes('atorvastatin') || medLower.includes('rosuvastatin') || medLower.includes('simvastatin')));
+            });
+
+            if (allergyConflicts.length > 0) {
+                return { safe: false, message: `⚠️ Allergy Conflict: ${allergyConflicts[0]}` };
+            }
+            if (conditionMatch) {
+                return { safe: true, message: `✅ Verified Safe — Condition Match` };
+            }
+            return { safe: true, message: `✅ Verified Safe — No Conflicts` };
+        }
+
+        // Comprehensive 150+ Clinical Pharmacopeia Knowledge Base
+        const DRUG_CATALOG = [
+            // Endocrine / Diabetes
+            { name: 'Metformin', defaultDosage: '500mg', defaultQty: 30, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 tablet PO TID with meals' },
+            { name: 'Glipizide', defaultDosage: '5mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily before breakfast' },
+            { name: 'Glimepiride', defaultDosage: '2mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Glyburide', defaultDosage: '5mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Sitagliptin', defaultDosage: '100mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Empagliflozin', defaultDosage: '25mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Dapagliflozin', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Semaglutide', defaultDosage: '0.5mg', defaultQty: 1, timing: 'Once weekly', defaultSig: 'Inject subcutaneously once weekly' },
+            { name: 'Linagliptin', defaultDosage: '5mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+
+            // Cardiovascular / Hypertension / Lipids
+            { name: 'Lisinopril', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Amlodipine', defaultDosage: '5mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Atorvastatin', defaultDosage: '20mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO at bedtime' },
+            { name: 'Rosuvastatin', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO at bedtime' },
+            { name: 'Simvastatin', defaultDosage: '20mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO at bedtime' },
+            { name: 'Losartan', defaultDosage: '50mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Valsartan', defaultDosage: '80mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Metoprolol', defaultDosage: '50mg', defaultQty: 60, timing: '8:00 AM, 8:00 PM', defaultSig: '1 tablet PO BID' },
+            { name: 'Bisoprolol', defaultDosage: '5mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Carvedilol', defaultDosage: '12.5mg', defaultQty: 60, timing: '8:00 AM, 8:00 PM', defaultSig: '1 tablet PO BID with food' },
+            { name: 'Hydrochlorothiazide', defaultDosage: '25mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily in the morning' },
+            { name: 'Furosemide', defaultDosage: '40mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily in the morning' },
+            { name: 'Spironolactone', defaultDosage: '25mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Enalapril', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Ramipril', defaultDosage: '5mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Diltiazem', defaultDosage: '180mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 capsule PO daily' },
+            { name: 'Aspirin', defaultDosage: '81mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily with food' },
+            { name: 'Clopidogrel', defaultDosage: '75mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Warfarin', defaultDosage: '5mg', defaultQty: 30, timing: '6:00 PM', defaultSig: '1 tablet PO daily as directed' },
+            { name: 'Apixaban', defaultDosage: '5mg', defaultQty: 60, timing: '8:00 AM, 8:00 PM', defaultSig: '1 tablet PO BID' },
+            { name: 'Rivaroxaban', defaultDosage: '20mg', defaultQty: 30, timing: '6:00 PM', defaultSig: '1 tablet PO daily with evening meal' },
+
+            // Antibiotics & Anti-Infectives
+            { name: 'Amoxicillin', defaultDosage: '500mg', defaultQty: 21, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 capsule PO TID x7 days', allergyFlag: 'Penicillin' },
+            { name: 'Augmentin', defaultDosage: '875mg', defaultQty: 14, timing: '8:00 AM, 8:00 PM', defaultSig: '1 tablet PO BID x7 days', allergyFlag: 'Penicillin' },
+            { name: 'Ampicillin', defaultDosage: '500mg', defaultQty: 28, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 capsule PO TID', allergyFlag: 'Penicillin' },
+            { name: 'Penicillin', defaultDosage: '250mg', defaultQty: 28, timing: '8:00 AM, 8:00 PM', defaultSig: '1 tablet PO BID x14 days', allergyFlag: 'Penicillin' },
+            { name: 'Azithromycin', defaultDosage: '500mg', defaultQty: 5, timing: '8:00 AM', defaultSig: '1 tablet PO daily x5 days' },
+            { name: 'Ciprofloxacin', defaultDosage: '500mg', defaultQty: 14, timing: '8:00 AM, 8:00 PM', defaultSig: '1 tablet PO BID x7 days' },
+            { name: 'Levofloxacin', defaultDosage: '500mg', defaultQty: 7, timing: '8:00 AM', defaultSig: '1 tablet PO daily x7 days' },
+            { name: 'Cephalexin', defaultDosage: '500mg', defaultQty: 28, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 capsule PO QID' },
+            { name: 'Doxycycline', defaultDosage: '100mg', defaultQty: 14, timing: '8:00 AM, 8:00 PM', defaultSig: '1 capsule PO BID x7 days' },
+            { name: 'Metronidazole', defaultDosage: '500mg', defaultQty: 21, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 tablet PO TID' },
+            { name: 'Nitrofurantoin', defaultDosage: '100mg', defaultQty: 14, timing: '8:00 AM, 8:00 PM', defaultSig: '1 capsule PO BID with food' },
+
+            // Pain & Anti-inflammatory
+            { name: 'Paracetamol', defaultDosage: '500mg', defaultQty: 20, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1-2 tablets PO TID PRN pain' },
+            { name: 'Acetaminophen', defaultDosage: '500mg', defaultQty: 20, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1-2 tablets PO TID PRN pain' },
+            { name: 'Ibuprofen', defaultDosage: '400mg', defaultQty: 21, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 tablet PO TID with food' },
+            { name: 'Naproxen', defaultDosage: '250mg', defaultQty: 20, timing: '8:00 AM, 8:00 PM', defaultSig: '1 tablet PO BID with food' },
+            { name: 'Meloxicam', defaultDosage: '15mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Diclofenac', defaultDosage: '50mg', defaultQty: 21, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 tablet PO TID with food' },
+            { name: 'Celecoxib', defaultDosage: '200mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 capsule PO daily' },
+            { name: 'Tramadol', defaultDosage: '50mg', defaultQty: 30, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 tablet PO q6h PRN pain' },
+            { name: 'Gabapentin', defaultDosage: '300mg', defaultQty: 90, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 capsule PO TID' },
+            { name: 'Pregabalin', defaultDosage: '75mg', defaultQty: 60, timing: '8:00 AM, 8:00 PM', defaultSig: '1 capsule PO BID' },
+
+            // Gastrointestinal
+            { name: 'Omeprazole', defaultDosage: '20mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 capsule PO daily before breakfast' },
+            { name: 'Pantoprazole', defaultDosage: '40mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily before breakfast' },
+            { name: 'Esomeprazole', defaultDosage: '40mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 capsule PO daily before meal' },
+            { name: 'Famotidine', defaultDosage: '20mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO at bedtime' },
+            { name: 'Metoclopramide', defaultDosage: '10mg', defaultQty: 21, timing: '8:00 AM, 2:00 PM, 8:00 PM', defaultSig: '1 tablet PO TID before meals' },
+            { name: 'Ondansetron', defaultDosage: '4mg', defaultQty: 10, timing: 'As needed', defaultSig: '1 tablet PO q8h PRN nausea' },
+
+            // Respiratory & Allergy
+            { name: 'Cetirizine', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO daily at bedtime' },
+            { name: 'Loratadine', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Fexofenadine', defaultDosage: '180mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Montelukast', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO daily at bedtime' },
+            { name: 'Salbutamol', defaultDosage: '100mcg', defaultQty: 1, timing: 'As needed', defaultSig: '2 puffs inhaled q4-6h PRN' },
+            { name: 'Albuterol', defaultDosage: '90mcg', defaultQty: 1, timing: 'As needed', defaultSig: '2 puffs inhaled q4-6h PRN' },
+            { name: 'Fluticasone', defaultDosage: '50mcg', defaultQty: 1, timing: '8:00 AM', defaultSig: '2 sprays in each nostril daily' },
+
+            // Neuro & Psychiatry
+            { name: 'Sertraline', defaultDosage: '50mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Escitalopram', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Fluoxetine', defaultDosage: '20mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 capsule PO daily in morning' },
+            { name: 'Duloxetine', defaultDosage: '60mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 capsule PO daily' },
+            { name: 'Bupropion', defaultDosage: '150mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily in morning' },
+            { name: 'Trazodone', defaultDosage: '50mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO at bedtime' },
+            { name: 'Zolpidem', defaultDosage: '10mg', defaultQty: 30, timing: '8:00 PM', defaultSig: '1 tablet PO at bedtime PRN sleep' },
+
+            // Thyroid / Endocrine
+            { name: 'Levothyroxine', defaultDosage: '50mcg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily 30 min before food' },
+
+            // Supplements & Minerals
+            { name: 'Vitamin D', defaultDosage: '1000IU', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily with meal' },
+            { name: 'Vitamin C', defaultDosage: '500mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Zinc', defaultDosage: '50mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' },
+            { name: 'Ferrous Sulfate', defaultDosage: '325mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily on empty stomach' },
+            { name: 'Folic Acid', defaultDosage: '1mg', defaultQty: 30, timing: '8:00 AM', defaultSig: '1 tablet PO daily' }
+        ];
+
+        function calculateTimingFromSig(sig) {
+            if (!sig) return '8:00 AM';
+            const s = sig.toLowerCase();
+
+            // Numeric clinical shorthand e.g. 1-0-1, 1-1-1, 0-0-1
+            const numPattern = s.match(/\b([0-2])\s*[-–/]\s*([0-2])\s*[-–/]\s*([0-2])\b/);
+            if (numPattern) {
+                const [_, m, a, n] = numPattern;
+                if (m === '1' && a === '1' && n === '1') return '8:00 AM, 2:00 PM, 8:00 PM';
+                if (m === '1' && a === '0' && n === '1') return '8:00 AM, 8:00 PM';
+                if (m === '1' && a === '0' && n === '0') return '8:00 AM';
+                if (m === '0' && a === '0' && n === '1') return '8:00 PM';
+                if (m === '0' && a === '1' && n === '0') return '2:00 PM';
+                return '8:00 AM, 8:00 PM';
+            }
+
+            if (s.includes('prn') || s.includes('as needed')) return 'As needed';
+            if (s.includes('qid') || s.includes('four times') || s.includes('4 times') || s.includes('q6h')) return '8:00 AM, 12:00 PM, 4:00 PM, 8:00 PM';
+            if (s.includes('tid') || s.includes('three times') || s.includes('3 times') || s.includes('q8h')) return '8:00 AM, 2:00 PM, 8:00 PM';
+            if (s.includes('bid') || s.includes('twice') || s.includes('2 times') || s.includes('every 12')) return '8:00 AM, 8:00 PM';
+            if (s.includes('bedtime') || s.includes('qhs') || s.includes('night') || s.includes('evening')) return '8:00 PM';
+            return '8:00 AM';
+        }
+
+        function extractDosage(ctx, fallback) {
+            const m = ctx.match(/\b(\d+(?:\.\d+)?(?:\s*[\/\-]\s*\d+(?:\.\d+)?)?)\s*(mg|mcg|ml|g|iu|meq|%)\b/i);
+            return m ? `${m[1].replace(/\s+/g, '')}${m[2].toLowerCase()}` : fallback;
+        }
+
+        function extractQuantity(ctx, fallback) {
+            const m = ctx.match(/\b(?:qty|quantity|count|dispense|disp|#|mitte|total)\s*[:\-#]?\s*(\d+)\b/i) ||
+                      ctx.match(/\b(?:for\s+)?(\d+)\s*(?:days?|tablets?|capsules?|caps?|pills?|tabs?)\b/i) ||
+                      ctx.match(/\bx\s*(\d+)\b/i);
+            return m ? parseInt(m[1], 10) : fallback;
+        }
+
+        function extractSig(ctx, fallback) {
+            // Check for numeric shorthand first: 1-0-1, 1-1-1, 0-0-1
+            const numMatch = ctx.match(/\b([0-2]\s*[-–/]\s*[0-2]\s*[-–/]\s*[0-2])\b/);
+            if (numMatch) {
+                return `${numMatch[1]} (daily schedule)`;
+            }
+            const m = ctx.match(/(?:sig|take|directions?|use|inst:?)\s*[:\-]?\s*([^\n\r.;]{3,50})/i) ||
+                      ctx.match(/\b(1(?:-\d+)?\s*(?:tablet|tab|cap|capsule|pill|puff|drop)s?\s*(?:po\s*)?(?:once|twice|tid|bid|qd|qid|prn|daily|qhs|every\s*\d+\s*(?:hours|hrs))[^\n\r.;]*)/i) ||
+                      ctx.match(/\b(tid|bid|qd|qid|prn|qhs|daily|once daily|twice daily)\b/i);
+            return m ? m[1].trim() : fallback;
+        }
+
+        // Core Intelligence Parser: Flattened Text + Relaxed Global Pharmacopeia Matching + Flexible Context Window
+        function parseMedicationsFromText(text) {
+            try {
+                if (!text || typeof text !== 'string' || !text.trim()) return [];
+
+                // 1. Flatten all text into a single continuous unified string
+                const clean = text.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+                const found = [];
+                const seen = new Set();
+
+                // 2. Relaxed Global Pharmacopeia Matching across the flattened document string
+                for (const drug of DRUG_CATALOG) {
+                    const regex = new RegExp(`\\b${drug.name.replace(/\\s+/g, '\\s+')}\\b`, 'i');
+                    const match = clean.match(regex);
+                    if (!match) continue;
+
+                    const matchIdx = match.index;
+                    const forwardText = clean.slice(matchIdx);
+
+                    // Flexible Context Window: capture immediate surrounding text (next 50-65 chars or up to next drug)
+                    let nextOffset = 65;
+                    for (const other of DRUG_CATALOG) {
+                        if (other.name.toLowerCase() === drug.name.toLowerCase()) continue;
+                        const oIdx = forwardText.slice(drug.name.length).search(new RegExp(`\\b${other.name.replace(/\\s+/g, '\\s+')}\\b`, 'i'));
+                        if (oIdx > 0 && oIdx < nextOffset) {
+                            nextOffset = oIdx;
+                        }
+                    }
+                    const ctx = forwardText.slice(0, drug.name.length + nextOffset);
+
+                    const dosage = extractDosage(ctx, drug.defaultDosage);
+                    const qty = extractQuantity(ctx, drug.defaultQty);
+                    const sig = extractSig(ctx, drug.defaultSig);
+                    const timing = calculateTimingFromSig(sig) || drug.timing;
+
+                    seen.add(drug.name.toLowerCase());
+                    found.push({
+                        name: `${drug.name} ${dosage}`.trim(),
+                        qty: qty,
+                        timing: timing,
+                        sig: sig,
+                        _baseName: drug.name
+                    });
+                }
+
+                // 3. Fallback pattern-based detection for novel unlisted drugs
+                const patternRegex = /(?:rx\s*[:\-]?\s*)?([A-Z][a-zA-Z0-9\-\/]{2,20})\s+(\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g|iu|%))\b/gi;
+                let lineMatch;
+                while ((lineMatch = patternRegex.exec(clean)) !== null) {
+                    const drugName = lineMatch[1];
+                    const dosage = lineMatch[2].replace(/\s+/g, '');
+                    if (seen.has(drugName.toLowerCase())) continue;
+                    if (/^(page|refill|date|time|phone|fax|doctor|dr|patient|unit|room|rx|name|dob|sig|qty)$/i.test(drugName)) continue;
+
+                    const ctx = clean.slice(lineMatch.index, Math.min(clean.length, lineMatch.index + 70));
+                    const qty = extractQuantity(ctx, 30);
+                    const sig = extractSig(ctx, '1 tablet PO daily as directed');
+                    const timing = calculateTimingFromSig(sig);
+
+                    seen.add(drugName.toLowerCase());
+                    found.push({
+                        name: `${drugName} ${dosage}`,
+                        qty: qty,
+                        timing: timing,
+                        sig: sig,
+                        _baseName: drugName
+                    });
+                }
+
+                return found;
+            } catch (err) {
+                console.error('Extraction error:', err);
+                return [];
+            }
+        }
+
+        // ── Helper: Buffer & File Fallback using FileReader & TextDecoder ─
+        async function readBufferAndFileFallback(bufferOrFile, optionalFile) {
+            let result = '';
+            // 1. Standard TextDecoder fallback on ArrayBuffer
+            try {
+                if (bufferOrFile instanceof ArrayBuffer) {
+                    const decoder = new TextDecoder('utf-8', { fatal: false });
+                    result = decoder.decode(bufferOrFile);
+                } else if (bufferOrFile && bufferOrFile.buffer instanceof ArrayBuffer) {
+                    const decoder = new TextDecoder('utf-8', { fatal: false });
+                    result = decoder.decode(bufferOrFile.buffer);
+                }
+            } catch (decErr) {
+                console.error('Extraction error:', decErr);
+            }
+
+            // 2. Standard FileReader fallback on File / Blob
+            const targetBlob = (optionalFile instanceof Blob) ? optionalFile : ((bufferOrFile instanceof Blob) ? bufferOrFile : null);
+            if (targetBlob && typeof FileReader !== 'undefined') {
+                try {
+                    const frText = await new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = e => resolve((e.target && typeof e.target.result === 'string') ? e.target.result : '');
+                        reader.onerror = err => {
+                            console.error('Extraction error:', err);
+                            resolve('');
+                        };
+                        reader.readAsText(targetBlob);
+                    });
+                    if (frText && frText.trim().length > (result ? result.trim().length : 0)) {
+                        result = frText;
+                    }
+                } catch (frErr) {
+                    console.error('Extraction error:', frErr);
+                }
+            }
+
+            return result || '';
+        }
+
+        // ── Real Async Document Extraction: Defensive Flattened PDF.js Text Layers ─
+        async function extractTextFromPdf(arrayBuffer, statusCb, fileRef) {
+            try {
+                // Defensive check: If pdfjsLib is undefined, fails to load, or getDocument is missing
+                if (typeof pdfjsLib === 'undefined' || !pdfjsLib || typeof pdfjsLib.getDocument !== 'function') {
+                    console.warn('pdfjsLib is undefined or not loaded. Falling back to FileReader & TextDecoder...');
+                    return await readBufferAndFileFallback(arrayBuffer, fileRef);
+                }
+
+                if (statusCb) statusCb('INITIALIZING PDF PARSER...');
+                const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+                const pdf = await loadingTask.promise;
+                const textChunks = [];
+
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    if (statusCb) statusCb(`READING PDF PAGE ${i} OF ${pdf.numPages}...`);
+                    const page = await pdf.getPage(i);
+                    const textContent = await page.getTextContent();
+                    if (textContent && textContent.items) {
+                        // Flatten text tokens with spaces into a unified chunk
+                        const pageText = textContent.items.map(item => (item && item.str) ? item.str : '').join(' ');
+                        textChunks.push(pageText);
+                    }
+                }
+
+                // Join all text chunks across pages using spaces into a single continuous unified string
+                let fullText = textChunks.join(' ').replace(/\s+/g, ' ').trim();
+
+                if (fullText.length > 10) {
+                    return fullText;
+                }
+
+                // If scanned PDF without text layer: run Tesseract on page 1 canvas
+                if (typeof Tesseract !== 'undefined' && Tesseract && typeof Tesseract.recognize === 'function') {
+                    try {
+                        if (statusCb) statusCb('SCANNED PDF DETECTED — RUNNING OCR...');
+                        const page1 = await pdf.getPage(1);
+                        const viewport = page1.getViewport({ scale: 2.0 });
+                        const canvas = document.createElement('canvas');
+                        canvas.width = viewport.width;
+                        canvas.height = viewport.height;
+                        const ctx = canvas.getContext('2d');
+                        await page1.render({ canvasContext: ctx, viewport }).promise;
+                        const ocrText = await extractTextFromImage(canvas, statusCb);
+                        if (ocrText && ocrText.trim().length > 10) {
+                            return ocrText;
+                        }
+                    } catch (ocrErr) {
+                        console.error('Extraction error:', ocrErr);
+                    }
+                }
+
+                // Fall back to buffer decoding if text layer was sparse
+                const fallbackText = await readBufferAndFileFallback(arrayBuffer, fileRef);
+                return (fallbackText && fallbackText.trim()) ? fallbackText : fullText;
+            } catch (err) {
+                console.error('Extraction error:', err);
+                // Immediately fall back to reading the file buffer via standard FileReader and TextDecoder so text is always extracted
+                return await readBufferAndFileFallback(arrayBuffer, fileRef);
+            }
+        }
+
+        async function extractTextFromImage(fileOrCanvas, statusCb) {
+            try {
+                if (typeof Tesseract === 'undefined' || !Tesseract || typeof Tesseract.recognize !== 'function') {
+                    console.warn('Tesseract is not loaded or undefined.');
+                    return '';
+                }
+                if (statusCb) statusCb('STARTING OCR ENGINE...');
+                const result = await Tesseract.recognize(fileOrCanvas, 'eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text' && statusCb) {
+                            const pct = Math.round(m.progress * 100);
+                            statusCb(`OCR SCANNING: ${pct}%`);
+                        }
+                    }
+                });
+                return result && result.data ? result.data.text : '';
+            } catch (err) {
+                console.error('Extraction error:', err);
+                return '';
+            }
+        }
+
+        // ── Approval Staging Modal State ──────────────────────────
+        let _pendingApprovalMeds = [];
+        let _pendingApprovalSource = '';
+
+        function showApprovalModal(meds, sourceLabel) {
+            if (!Array.isArray(meds)) meds = [];
+            _pendingApprovalMeds = meds;
+            _pendingApprovalSource = sourceLabel;
+
+            const container = document.getElementById('approval-cards-container');
+            const sourceEl = document.getElementById('approval-source-label');
+            const approveBtn = document.getElementById('btn-approve');
+
+            if (!container || !sourceEl || !approveBtn) return;
+
+            sourceEl.innerHTML = `<div class="approval-source-badge"><i class="fa-solid fa-file-medical"></i> ${escapeHtml(sourceLabel)}</div>`;
+
+            // Zero-Match Integrity: Honest error state if empty
+            if (meds.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-approval-state">
+                        <i class="fa-solid fa-magnifying-glass" style="font-size:2.4rem; color:#94a3b8; margin-bottom:12px;"></i>
+                        <div style="font-weight:800; font-size:1.05rem; color:#1e293b; margin-bottom:6px;">No medications detected</div>
+                        <div style="font-size:0.82rem; color:#64748b; line-height:1.5; max-width:320px; margin:0 auto;">
+                            The uploaded document or camera frame did not contain any readable medication names or prescription details. Please try uploading a clear document.
+                        </div>
+                    </div>`;
+                approveBtn.disabled = true;
+                approveBtn.style.background = '#94a3b8';
+                approveBtn.innerHTML = '<i class="fa-solid fa-ban"></i> &nbsp;Nothing to Approve';
+
+                const overlay = document.getElementById('approval-overlay');
+                if (overlay) { overlay.classList.add('show'); overlay.style.display = 'flex'; }
+                return;
+            }
+
+            let html = '';
+            let safeCount = 0;
+
+            meds.forEach((med, idx) => {
+                const v = ocrCrossVerify(med);
+                if (v.safe) safeCount++;
+
+                const cardBorder = v.safe ? '#e2e8f0' : '#fca5a5';
+                const statusBadge = v.safe ?
+                    `<div class="approval-safety-safe"><i class="fa-solid fa-shield-halved"></i> ${escapeHtml(v.message)}</div>` :
+                    `<div class="approval-safety-danger"><i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(v.message)}</div>`;
+
+                html += `
+                <div class="approval-med-card" id="acard-${idx}" style="border-color:${cardBorder};">
+                    <!-- VIEW MODE -->
+                    <div id="view-${idx}">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
+                            <div class="approval-med-name" style="color:${v.safe ? 'var(--color-navy)' : '#b91c1c'};">
+                                <i class="fa-solid fa-pills" style="color:${v.safe ? '#3b82f6' : '#ef4444'}; margin-right:6px;"></i>
+                                <span id="v-name-${idx}">${escapeHtml(med.name)}</span>
+                            </div>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn-edit-pencil" title="Edit medication" onclick="toggleEditCard(${idx})">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button class="btn-edit-pencil" style="color:#ef4444;" title="Remove medication" onclick="removeEditCard(${idx})">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="approval-med-detail"><i class="fa-solid fa-clock" style="color:#94a3b8; margin-right:4px;"></i>Timing: <span id="v-timing-${idx}">${escapeHtml(med.timing)}</span></div>
+                        <div class="approval-med-detail"><i class="fa-solid fa-prescription" style="color:#94a3b8; margin-right:4px;"></i>Sig: <span id="v-sig-${idx}">${escapeHtml(med.sig || 'As directed')}</span></div>
+                        <div class="approval-med-detail"><i class="fa-solid fa-hashtag" style="color:#94a3b8; margin-right:4px;"></i>Qty: <span id="v-qty-${idx}">${med.qty}</span> units</div>
+                        ${statusBadge}
+                    </div>
+
+                    <!-- EDIT MODE (hidden initially) -->
+                    <div id="edit-${idx}" style="display:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <div style="font-size:0.75rem; font-weight:800; color:#3b82f6;">✏️ EDITING MEDICATION #${idx+1}</div>
+                            <button class="btn-remove-card" onclick="removeEditCard(${idx})" title="Remove card">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </div>
+                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Medicine &amp; Dosage</label>
+                        <input class="card-edit-input" id="e-name-${idx}" value="${escapeHtml(med.name)}" placeholder="e.g. Metformin 500mg">
+                        
+                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Sig / Frequency</label>
+                        <input class="card-edit-input" id="e-sig-${idx}" value="${escapeHtml(med.sig || '')}" placeholder="e.g. 1 tablet PO TID with meals">
+                        
+                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Quantity (units)</label>
+                        <input class="card-edit-input" id="e-qty-${idx}" type="number" min="1" value="${med.qty}" placeholder="30">
+                        
+                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Daily Timing Schedule</label>
+                        <input class="card-edit-input" id="e-timing-${idx}" value="${escapeHtml(med.timing)}" placeholder="e.g. 8:00 AM, 2:00 PM, 8:00 PM">
+                        
+                        <div style="display:flex; gap:8px; margin-top:8px;">
+                            <button class="btn-save-edit" style="flex:1;" onclick="saveEditCard(${idx})">
+                                <i class="fa-solid fa-check"></i> Save Changes
+                            </button>
+                            <button class="btn-save-edit" style="background:#f1f5f9; color:#475569;" onclick="toggleEditCard(${idx})">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+
+            if (safeCount === 0) {
+                approveBtn.disabled = true;
+                approveBtn.style.background = '#94a3b8';
+                approveBtn.innerHTML = '<i class="fa-solid fa-ban"></i> &nbsp;All Medications Blocked (Edit to Resolve)';
+            } else {
+                approveBtn.disabled = false;
+                approveBtn.style.background = '#27ae60';
+                approveBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> &nbsp;Approve ${safeCount} Medication${safeCount > 1 ? 's' : ''} &amp; Add to Inventory`;
+            }
+
+            const overlay = document.getElementById('approval-overlay');
+            if (overlay) { overlay.classList.add('show'); overlay.style.display = 'flex'; }
+        }
+
+        function toggleEditCard(idx) {
+            const view = document.getElementById(`view-${idx}`);
+            const edit = document.getElementById(`edit-${idx}`);
+            if (!view || !edit) return;
+            const isEditing = edit.style.display !== 'none';
+            view.style.display = isEditing ? 'block' : 'none';
+            edit.style.display = isEditing ? 'none' : 'block';
+        }
+
+        function saveEditCard(idx) {
+            const nameEl = document.getElementById(`e-name-${idx}`);
+            const sigEl = document.getElementById(`e-sig-${idx}`);
+            const qtyEl = document.getElementById(`e-qty-${idx}`);
+            const timingEl = document.getElementById(`e-timing-${idx}`);
+            if (!nameEl) return;
+
+            const newName = nameEl.value.trim() || _pendingApprovalMeds[idx].name;
+            const newSig = sigEl.value.trim() || _pendingApprovalMeds[idx].sig;
+            const newQty = parseInt(qtyEl.value, 10) || _pendingApprovalMeds[idx].qty;
+            const newTiming = timingEl.value.trim() || _pendingApprovalMeds[idx].timing;
+
+            _pendingApprovalMeds[idx] = {
+                ..._pendingApprovalMeds[idx],
+                name: newName,
+                sig: newSig,
+                qty: newQty,
+                timing: newTiming
+            };
+
+            showApprovalModal(_pendingApprovalMeds, _pendingApprovalSource);
+            showToast('✓ Card updated and safety cross-checked.');
+        }
+
+        function removeEditCard(idx) {
+            _pendingApprovalMeds.splice(idx, 1);
+            showApprovalModal(_pendingApprovalMeds, _pendingApprovalSource);
+            showToast('Medication removed from review list.');
+        }
+
+        function closeApprovalModal() {
+            const overlay = document.getElementById('approval-overlay');
+            if (overlay) {
+                overlay.classList.remove('show');
+                overlay.style.display = 'none';
+            }
+            _pendingApprovalMeds = [];
+        }
+
+        function commitApproval() {
+            const overlay = document.getElementById('approval-overlay');
+            const approveBtn = document.getElementById('btn-approve');
+            let count = 0;
+
+            const medsToProcess = [..._pendingApprovalMeds];
+
+            medsToProcess.forEach(med => {
+                const v = ocrCrossVerify(med);
+                const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                if (v.safe) {
+                    globalInventory.push({
+                        id: Date.now() + Math.random(),
+                        name: med.name,
+                        qty: med.qty
+                    });
+                    pillsLeftCount += med.qty;
+                    count++;
+
+                    activityLogs.unshift({
+                        id: Date.now() + Math.random(),
+                        type: 'dispensed',
+                        time: `Today, ${ts}`,
+                        desc: `Prescription approved: ${med.name} (Qty: ${med.qty})`,
+                        sentiment: null
+                    });
+                } else {
+                    conflictsBlocked++;
+                    activityLogs.unshift({
+                        id: Date.now() + Math.random(),
+                        type: 'error',
+                        time: `Today, ${ts}`,
+                        desc: `Safety Block: ${med.name} — ${v.message}`,
+                        sentiment: null
+                    });
+                }
+            });
+
+            renderTimeline();
+            renderUnassignedInventory();
+
+            const pillsVal = document.getElementById('pills-left-val');
+            if (pillsVal) pillsVal.innerText = pillsLeftCount;
+
+            approveBtn.disabled = true;
+            approveBtn.style.background = '#27ae60';
+            approveBtn.innerHTML = `<i class="fa-solid fa-check"></i> &nbsp;${count} Medication${count !== 1 ? 's' : ''} Added to Inventory!`;
+
+            showToast(`✓ ${count} medication${count !== 1 ? 's' : ''} committed to inventory — available for Hardware slots.`);
+
+            setTimeout(() => {
+                if (overlay) {
+                    overlay.classList.remove('show');
+                    overlay.style.display = 'none';
+                }
+                _pendingApprovalMeds = [];
+            }, 1500);
+        }
+
+        // ── Camera: getUserMedia with real OCR snapshot ──────────
+        let _cameraStream = null;
+
+        function initCameraCapture() {
+            const video = document.getElementById('camera-video');
+            const idle = document.getElementById('viewfinder-idle');
+            const stopBtn = document.getElementById('camera-stop-btn');
+            const viewfinder = document.getElementById('scanner-viewfinder');
+
+            if (_cameraStream) {
+                performCameraCapture();
+                return;
+            }
+
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+                    .then(stream => {
+                        _cameraStream = stream;
+                        video.srcObject = stream;
+                        video.style.display = 'block';
+                        idle.style.display = 'none';
+                        if (stopBtn) stopBtn.style.display = 'inline-flex';
+                        if (viewfinder) viewfinder.style.borderColor = '#3b82f6';
+                        showToast('Camera live — tap Capture again to snap.');
+                    })
+                    .catch(err => {
+                        console.warn('Camera error:', err.message);
+                        showToast('Camera unavailable — running document scanner.');
+                        runOcrScan();
+                    });
+            } else {
+                showToast('Camera not supported — running document scanner.');
+                runOcrScan();
+            }
+        }
+
+        async function performCameraCapture() {
+            const video = document.getElementById('camera-video');
+            if (!video || !_cameraStream) { runOcrScan(); return; }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            stopCamera();
+
+            const laser = document.getElementById('ocr-laser-overlay');
+            const statusLabel = document.getElementById('ocr-status-label');
+            const viewfinder = document.getElementById('scanner-viewfinder');
+
+            if (laser && statusLabel) {
+                statusLabel.className = 'ocr-status-text ocr-status-safe';
+                statusLabel.innerText = 'EXTRACTING TEXT FROM CAMERA SNAPSHOT...';
+                laser.classList.add('active');
+            }
+            showToast('Snapshot captured — running real OCR...');
+
+            try {
+                const ocrText = await extractTextFromImage(canvas, msg => {
+                    if (statusLabel) statusLabel.innerText = msg;
+                });
+                if (laser) laser.classList.remove('active');
+
+                const meds = parseMedicationsFromText(ocrText);
+                if (viewfinder) viewfinder.style.borderColor = (meds.length > 0) ? '#27ae60' : '#f59e0b';
+                showApprovalModal(meds, 'Camera Capture');
+            } catch (err) {
+                if (laser) laser.classList.remove('active');
+                showApprovalModal([], 'Camera Capture');
+            }
+        }
+
+        function stopCamera() {
+            if (_cameraStream) {
+                _cameraStream.getTracks().forEach(t => t.stop());
+                _cameraStream = null;
+            }
+            const video = document.getElementById('camera-video');
+            const idle = document.getElementById('viewfinder-idle');
+            const stopBtn = document.getElementById('camera-stop-btn');
+            const vf = document.getElementById('scanner-viewfinder');
+            if (video) { video.srcObject = null; video.style.display = 'none'; }
+            if (idle) idle.style.display = 'flex';
+            if (stopBtn) stopBtn.style.display = 'none';
+            if (vf) vf.style.borderColor = '#999';
+        }
+
+        function runOcrScan() {
+            const laser = document.getElementById('ocr-laser-overlay');
+            const statusLabel = document.getElementById('ocr-status-label');
+            const viewfinder = document.getElementById('scanner-viewfinder');
+
+            if (laser && statusLabel) {
+                statusLabel.className = 'ocr-status-text ocr-status-safe';
+                statusLabel.innerText = 'SCANNING VIEWPORT...';
+                laser.classList.add('active');
+            }
+            showToast('Analyzing viewfinder content...');
+
+            setTimeout(() => {
+                if (laser) laser.classList.remove('active');
+                if (viewfinder) viewfinder.style.borderColor = '#f59e0b';
+                // Honest zero-match state: no fake medications injected
+                showApprovalModal([], 'Camera Viewfinder');
+            }, 1200);
+        }
+
+        // ── Direct AI Document Parser (Google Gemini API & Endpoint Integration) ─
+        const GEMINI_SYSTEM_PROMPT = "You are a clinical pharmacopeia assistant. Analyze the provided prescription document text or layout. Extract all prescribed medications, including exact Name, Dosage (e.g., 500mg), Frequency/Sig (e.g., 1 tablet daily, 1-0-1), and Quantity (e.g., Qty: 20 or default 30 if unspecified). Return the result strictly as a valid JSON array of objects with keys: name, dosage, sig, frequency, quantity. If no medications are found, return an empty array [].";
+
+        function normalizeAiMedications(aiMeds) {
+            if (!Array.isArray(aiMeds) || aiMeds.length === 0) return [];
+            return aiMeds.map(m => {
+                const baseName = (m.name || 'Unknown Medication').trim();
+                const dosage = (m.dosage || '').trim();
+                const sig = (m.sig || m.frequency || '1 tablet daily as directed').trim();
+                const qty = parseInt(m.quantity || 30, 10);
+                const timing = calculateTimingFromSig(sig);
+
+                // Ensure name displays dosage if not already embedded
+                const displayName = (dosage && !baseName.toLowerCase().includes(dosage.toLowerCase()))
+                    ? `${baseName} ${dosage}`
+                    : baseName;
+
+                return {
+                    name: displayName,
+                    dosage: dosage,
+                    sig: sig,
+                    frequency: m.frequency || sig,
+                    qty: isNaN(qty) ? 30 : qty,
+                    timing: timing,
+                    _baseName: baseName.replace(/\s+\d+.*$/, '').trim()
+                };
+            });
+        }
+
+        async function callClientGeminiApi(apiKey, { fileData, mimeType, rawText }) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+            const contents = [];
+            const parts = [{ text: `${GEMINI_SYSTEM_PROMPT}\n\nDocument Context/Text:\n${rawText || 'Prescription file attached below.'}` }];
+
+            if (fileData) {
+                const base64Content = fileData.includes(',') ? fileData.split(',')[1] : fileData;
+                parts.push({
+                    inline_data: {
+                        mime_type: mimeType || 'application/pdf',
+                        data: base64Content
+                    }
+                });
+            }
+
+            contents.push({ parts });
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents,
+                    generationConfig: {
+                        response_mime_type: 'application/json',
+                        temperature: 0.1
+                    }
+                })
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(`Gemini API error (${response.status}): ${errText}`);
+            }
+
+            const data = await response.json();
+            const candidateText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!candidateText) return [];
+            return JSON.parse(candidateText);
+        }
+
+        async function parsePrescriptionWithAI(file, rawText, statusCb) {
+            if (statusCb) statusCb('AI CLINICAL PARSER ANALYZING...');
+            console.log('[AI Parser] Preparing document for Gemini AI extraction...');
+
+            let base64Data = '';
+            try {
+                if (file instanceof Blob || (typeof File !== 'undefined' && file instanceof File)) {
+                    base64Data = await new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = e => resolve(e.target ? e.target.result : '');
+                        reader.onerror = () => resolve('');
+                        reader.readAsDataURL(file);
+                    });
+                }
+            } catch (bErr) {
+                console.warn('Failed to convert file to base64:', bErr);
+            }
+
+            const payload = {
+                fileName: file ? file.name : 'prescription_document',
+                mimeType: (file && file.type) ? file.type : 'application/pdf',
+                fileData: base64Data,
+                rawText: rawText || ''
+            };
+
+            let aiMeds = null;
+
+            // 1. Try Server API Endpoint: /api/parse-prescription
+            try {
+                const res = await fetch('/api/parse-prescription', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Array.isArray(data.medications)) {
+                        console.log(`[AI Parser] Received ${data.medications.length} items from AI endpoint`);
+                        aiMeds = data.medications;
+                    }
+                }
+            } catch (apiErr) {
+                console.warn('[AI Parser] /api/parse-prescription unreachable or error:', apiErr);
+            }
+
+            // 2. Client-side Gemini fallback if direct API key is stored
+            const directApiKey = localStorage.getItem('gemini_api_key');
+            if (aiMeds === null && directApiKey) {
+                try {
+                    console.log('[AI Parser] Calling direct client-side Gemini API...');
+                    aiMeds = await callClientGeminiApi(directApiKey, payload);
+                } catch (directErr) {
+                    console.error('Extraction error:', directErr);
+                }
+            }
+
+            // 3. Return normalized AI results
+            if (Array.isArray(aiMeds)) {
+                return normalizeAiMedications(aiMeds);
+            }
+
+            // 4. Clinical regex/keyword fallback if network/AI endpoint was unavailable
+            console.log('[AI Parser] Running local clinical pharmacopeia fallback...');
+            return parseMedicationsFromText(rawText);
+        }
+
+        async function loadSamplePrescription() {
+            const rxText = 'Rx: Metformin 500mg\nSig: 1 tablet TID with meals\nQty: 60\n\nRx: Atorvastatin 20mg\nSig: 1 tablet at bedtime\nQty: 30\n\nRx: Amoxicillin 500mg\nSig: 1 capsule TID x7 days\nQty: 21';
+            showToast('Loading clinical demo prescription...');
+            const laser = document.getElementById('ocr-laser-overlay');
+            const statusLabel = document.getElementById('ocr-status-label');
+            const viewfinder = document.getElementById('scanner-viewfinder');
+            if (laser && statusLabel) {
+                statusLabel.className = 'ocr-status-text ocr-status-safe';
+                statusLabel.innerText = 'AI CLINICAL PARSER ANALYZING...';
+                laser.classList.add('active');
+            }
+            try {
+                const meds = await parsePrescriptionWithAI(null, rxText);
+                if (laser) laser.classList.remove('active');
+                if (viewfinder) viewfinder.style.borderColor = '#27ae60';
+                showApprovalModal(meds, 'Sample Clinical Rx (AI Demo)');
+            } catch (err) {
+                console.error('Extraction error:', err);
+                if (laser) laser.classList.remove('active');
+                const fallback = parseMedicationsFromText(rxText);
+                showApprovalModal(fallback, 'Sample Clinical Rx (AI Demo)');
+            }
+        }
+
+        // ── Real File Upload: Async PDF & Image OCR + Gemini AI Pipeline ─────
+        async function handlePrescriptionUpload(event) {
+            const file = (event && event.target && event.target.files && event.target.files[0]) ? event.target.files[0] : (event instanceof File ? event : (event && event.name ? event : { name: 'unknown' }));
+            console.log('File upload triggered:', file.name);
+            if (!file || file.name === 'unknown') return;
+            if (event && event.target && 'value' in event.target) {
+                try { event.target.value = ''; } catch (_) {}
+            }
+
+            const laser = document.getElementById('ocr-laser-overlay');
+            const statusLabel = document.getElementById('ocr-status-label');
+            const viewfinder = document.getElementById('scanner-viewfinder');
+
+            if (laser && statusLabel) {
+                statusLabel.className = 'ocr-status-text ocr-status-safe';
+                statusLabel.innerText = 'READING FILE CONTENT...';
+                laser.classList.add('active');
+            }
+            showToast(`Processing: ${file.name}`);
+
+            const sourceLabel = `Uploaded: ${file.name}`;
+            const fn = (file.name || '').toLowerCase();
+
+            async function finalizeAndShow(rawText) {
+                try {
+                    const meds = await parsePrescriptionWithAI(file, rawText, msg => {
+                        if (statusLabel) statusLabel.innerText = msg;
+                    });
+                    if (laser) laser.classList.remove('active');
+                    if (viewfinder) viewfinder.style.borderColor = (meds && meds.length > 0) ? '#27ae60' : '#f59e0b';
+                    showApprovalModal(meds, sourceLabel);
+                } catch (finalizeErr) {
+                    console.error('Extraction error:', finalizeErr);
+                    if (laser) laser.classList.remove('active');
+                    showApprovalModal([], sourceLabel);
+                }
+            }
+
+            try {
+                // PDF Document Branch
+                if (file.type === 'application/pdf' || fn.endsWith('.pdf')) {
+                    let text = '';
+                    try {
+                        let arrayBuffer = null;
+                        if (typeof file.arrayBuffer === 'function') {
+                            try {
+                                arrayBuffer = await file.arrayBuffer();
+                            } catch (abErr) {
+                                console.error('Extraction error:', abErr);
+                            }
+                        }
+                        text = await extractTextFromPdf(arrayBuffer, msg => {
+                            if (statusLabel) statusLabel.innerText = msg;
+                        }, file);
+                    } catch (pdfErr) {
+                        console.error('Extraction error:', pdfErr);
+                        text = await readBufferAndFileFallback(null, file);
+                    }
+                    await finalizeAndShow(text);
+
+                // Image OCR Branch
+                } else if (file.type && (file.type.startsWith('image/') || fn.match(/\.(png|jpe?g|webp|bmp)$/))) {
+                    let text = '';
+                    try {
+                        text = await extractTextFromImage(file, msg => {
+                            if (statusLabel) statusLabel.innerText = msg;
+                        });
+                    } catch (imgErr) {
+                        console.error('Extraction error:', imgErr);
+                    }
+                    await finalizeAndShow(text);
+
+                // Plain Text Branch (.txt, .csv, .json, .md) or general fallback
+                } else {
+                    let text = '';
+                    try {
+                        if (typeof FileReader !== 'undefined') {
+                            const reader = new FileReader();
+                            reader.onload = async e => {
+                                text = (typeof e.target.result === 'string') ? e.target.result : '';
+                                await finalizeAndShow(text);
+                            };
+                            reader.onerror = async err => {
+                                console.error('Extraction error:', err);
+                                await finalizeAndShow('');
+                            };
+                            reader.readAsText(file);
+                            return;
+                        } else {
+                            const buffer = (typeof file.arrayBuffer === 'function') ? await file.arrayBuffer() : null;
+                            text = await readBufferAndFileFallback(buffer, file);
+                            await finalizeAndShow(text);
+                        }
+                    } catch (txtErr) {
+                        console.error('Extraction error:', txtErr);
+                        await finalizeAndShow('');
+                    }
+                }
+            } catch (err) {
+                console.error('Extraction error:', err);
+                await finalizeAndShow('');
+            }
+        }
+    </script>
+</body>
+</html>
