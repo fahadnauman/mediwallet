@@ -1135,62 +1135,262 @@
         .approval-source-badge {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             background: #eff6ff;
-            color: #3b82f6;
+            color: #2563eb;
             border: 1px solid #bfdbfe;
             border-radius: 20px;
-            padding: 3px 10px;
-            font-size: 0.72rem;
+            padding: 4px 12px;
+            font-size: 0.75rem;
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 8px;
         }
-        /* Inline edit inputs inside approval cards */
-        .card-edit-input {
+
+        /* Spacious Manual Add Medicine Trigger */
+        .manual-add-zone {
+            margin: 4px 0 14px 0;
+        }
+        .btn-add-manual-med {
             width: 100%;
-            border: 1.5px solid #3b82f6;
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 0.82rem;
-            font-family: inherit;
-            color: #1e293b;
-            background: #fff;
-            margin-bottom: 4px;
-            outline: none;
-            box-sizing: border-box;
+            padding: 12px 16px;
+            background: #f8fafc;
+            color: #1d4ed8;
+            border: 1.5px dashed #93c5fd;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
         }
-        .card-edit-input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
-        .btn-edit-pencil {
+        .btn-add-manual-med:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            color: #1e40af;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.12);
+        }
+        .btn-add-manual-med:active {
+            transform: translateY(0);
+        }
+
+        /* Manual Medicine Entry Modal Overlay */
+        .manual-med-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .manual-med-sheet {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px 22px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            box-sizing: border-box;
+            border: 1px solid #e2e8f0;
+        }
+        .manual-med-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .manual-med-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .manual-med-close {
             background: none;
             border: none;
-            cursor: pointer;
+            font-size: 1.5rem;
             color: #94a3b8;
-            font-size: 0.85rem;
-            padding: 2px 6px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 2px 8px;
             border-radius: 6px;
-            transition: color 0.15s, background 0.15s;
         }
-        .btn-edit-pencil:hover { color: #3b82f6; background: #eff6ff; }
-        .btn-save-edit {
-            background: #3b82f6;
-            color: #fff;
+        .manual-med-close:hover { color: #1e293b; background: #f1f5f9; }
+        .form-group-spaced {
+            margin-bottom: 14px;
+        }
+        .manual-form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        .manual-form-input {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            color: #0f172a;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .manual-form-input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            outline: none;
+        }
+        .manual-form-hint {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .manual-form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn-submit-manual-med {
+            flex: 1;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
             border: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-submit-manual-med:hover {
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-cancel-manual-med {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-cancel-manual-med:hover { background: #e2e8f0; }
+
+        /* Polished Inline Edit Card Form */
+        .card-edit-container {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-top: 4px;
+        }
+        .card-edit-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .card-edit-input {
+            width: 100%;
+            border: 1.5px solid #cbd5e1;
             border-radius: 8px;
-            padding: 6px 14px;
-            font-size: 0.78rem;
+            padding: 8px 12px;
+            font-size: 0.86rem;
+            font-family: inherit;
+            color: #0f172a;
+            background: #ffffff;
+            margin-bottom: 8px;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+        .card-edit-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+            background: #ffffff;
+        }
+        .btn-edit-pencil {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            color: #64748b;
+            font-size: 0.85rem;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.15s ease;
+        }
+        .btn-edit-pencil:hover { color: #2563eb; background: #eff6ff; border-color: #93c5fd; }
+        .btn-save-edit {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 6px;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
         }
-        .btn-save-edit:hover { background: #2563eb; }
+        .btn-save-edit:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-save-edit:active { transform: translateY(0); }
+        .btn-cancel-edit {
+            background: #ffffff;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-cancel-edit:hover { background: #f1f5f9; color: #334155; }
         
         .btn-remove-card {
             background: #fee2e2;
-            color: #e53e3e;
+            color: #dc2626;
             border: 1px solid #fecaca;
             border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 0.8rem;
+            padding: 4px 10px;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -1439,6 +1639,14 @@
                 <button style="background:none; border:none; font-size:1.4rem; color:#999; cursor:pointer;" onclick="closeApprovalModal()">&times;</button>
             </div>
             <div id="approval-source-label"></div>
+            
+            <!-- Spacious Manual Add Medicine Trigger -->
+            <div class="manual-add-zone">
+                <button class="btn-add-manual-med" id="btn-open-manual-med" onclick="openManualMedModal()">
+                    <i class="fa-solid fa-plus-circle"></i> + Add Medicine Manually
+                </button>
+            </div>
+
             <div id="approval-cards-container"></div>
             <div class="approval-actions">
                 <button class="btn-approve" id="btn-approve" onclick="commitApproval()">
@@ -1448,6 +1656,51 @@
                     <i class="fa-solid fa-trash"></i> Discard
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Manual Medicine Entry Modal (Spacious Form) -->
+    <div class="manual-med-overlay" id="manual-med-overlay">
+        <div class="manual-med-sheet">
+            <div class="manual-med-header">
+                <div class="manual-med-title">
+                    <i class="fa-solid fa-pills" style="color:#2563eb;"></i>
+                    Add Custom Medication
+                </div>
+                <button class="manual-med-close" onclick="closeManualMedModal()">&times;</button>
+            </div>
+            <p style="font-size:0.78rem; color:#64748b; margin-bottom:16px; line-height:1.4;">
+                Enter medication details below to add directly to the active prescription review queue.
+            </p>
+
+            <form id="manual-med-form" onsubmit="submitManualMed(event)">
+                <div class="form-group-spaced">
+                    <label class="manual-form-label">Medicine Name &amp; Strength <span style="color:#ef4444;">*</span></label>
+                    <input class="manual-form-input" id="m-name" placeholder="e.g. Metformin 500mg, Amoxicillin 500mg" required autocomplete="off">
+                    <div class="manual-form-hint">Includes active drug entity and strength</div>
+                </div>
+
+                <div class="form-group-spaced">
+                    <label class="manual-form-label">Dosage / Frequency (Sig) <span style="color:#ef4444;">*</span></label>
+                    <input class="manual-form-input" id="m-freq" placeholder="e.g. 1-0-1, 1 tablet TID with meals, once daily" required autocomplete="off">
+                    <div class="manual-form-hint">Supports clinical shorthand like 1-0-1, 1-1-1, or plain schedule</div>
+                </div>
+
+                <div class="form-group-spaced">
+                    <label class="manual-form-label">Quantity (Units / Pill Count) <span style="color:#ef4444;">*</span></label>
+                    <input class="manual-form-input" id="m-qty" type="number" min="1" max="999" value="30" placeholder="30" required>
+                    <div class="manual-form-hint">Total count to be loaded into hardware carousel slots</div>
+                </div>
+
+                <div class="manual-form-actions">
+                    <button type="submit" class="btn-submit-manual-med">
+                        <i class="fa-solid fa-plus-circle"></i> Add to Review List
+                    </button>
+                    <button type="button" class="btn-cancel-manual-med" onclick="closeManualMedModal()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -3255,30 +3508,42 @@
                     </div>
 
                     <!-- EDIT MODE (hidden initially) -->
-                    <div id="edit-${idx}" style="display:none;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <div style="font-size:0.75rem; font-weight:800; color:#3b82f6;">✏️ EDITING MEDICATION #${idx+1}</div>
+                    <div id="edit-${idx}" class="card-edit-container" style="display:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
+                            <div style="font-size:0.8rem; font-weight:800; color:#2563eb; display:flex; align-items:center; gap:6px;">
+                                <i class="fa-solid fa-pen-to-square"></i> EDITING MEDICATION #${idx+1}
+                            </div>
                             <button class="btn-remove-card" onclick="removeEditCard(${idx})" title="Remove card">
                                 <i class="fa-solid fa-trash"></i> Delete
                             </button>
                         </div>
-                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Medicine &amp; Dosage</label>
-                        <input class="card-edit-input" id="e-name-${idx}" value="${escapeHtml(med.name)}" placeholder="e.g. Metformin 500mg">
-                        
-                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Sig / Frequency</label>
-                        <input class="card-edit-input" id="e-sig-${idx}" value="${escapeHtml(med.sig || '')}" placeholder="e.g. 1 tablet PO TID with meals">
-                        
-                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Quantity (units)</label>
-                        <input class="card-edit-input" id="e-qty-${idx}" type="number" min="1" value="${med.qty}" placeholder="30">
-                        
-                        <label style="font-size:0.72rem; color:#64748b; font-weight:600;">Daily Timing Schedule</label>
-                        <input class="card-edit-input" id="e-timing-${idx}" value="${escapeHtml(med.timing)}" placeholder="e.g. 8:00 AM, 2:00 PM, 8:00 PM">
-                        
-                        <div style="display:flex; gap:8px; margin-top:8px;">
+
+                        <div style="margin-bottom:10px;">
+                            <label class="card-edit-label">Medicine Name &amp; Strength</label>
+                            <input class="card-edit-input" id="e-name-${idx}" value="${escapeHtml(med.name)}" placeholder="e.g. Metformin 500mg">
+                        </div>
+
+                        <div style="margin-bottom:10px;">
+                            <label class="card-edit-label">Sig / Frequency</label>
+                            <input class="card-edit-input" id="e-sig-${idx}" value="${escapeHtml(med.sig || '')}" placeholder="e.g. 1-0-1, 1 tablet PO TID with meals">
+                        </div>
+
+                        <div style="display:flex; gap:10px; margin-bottom:12px;">
+                            <div style="flex:1;">
+                                <label class="card-edit-label">Quantity (Units)</label>
+                                <input class="card-edit-input" id="e-qty-${idx}" type="number" min="1" value="${med.qty}" placeholder="30">
+                            </div>
+                            <div style="flex:1.5;">
+                                <label class="card-edit-label">Daily Timing Schedule</label>
+                                <input class="card-edit-input" id="e-timing-${idx}" value="${escapeHtml(med.timing)}" placeholder="e.g. 8:00 AM, 8:00 PM">
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:8px;">
                             <button class="btn-save-edit" style="flex:1;" onclick="saveEditCard(${idx})">
                                 <i class="fa-solid fa-check"></i> Save Changes
                             </button>
-                            <button class="btn-save-edit" style="background:#f1f5f9; color:#475569;" onclick="toggleEditCard(${idx})">
+                            <button class="btn-cancel-edit" onclick="toggleEditCard(${idx})">
                                 Cancel
                             </button>
                         </div>
@@ -3328,7 +3593,8 @@
                 name: newName,
                 sig: newSig,
                 qty: newQty,
-                timing: newTiming
+                timing: newTiming,
+                _baseName: newName.replace(/\s+\d+.*$/, '').trim()
             };
 
             showApprovalModal(_pendingApprovalMeds, _pendingApprovalSource);
@@ -3348,6 +3614,63 @@
                 overlay.style.display = 'none';
             }
             _pendingApprovalMeds = [];
+        }
+
+        // ── Manual Medicine Entry Handlers ────────────────────────
+        function openManualMedModal() {
+            const modal = document.getElementById('manual-med-overlay');
+            if (modal) {
+                modal.style.display = 'flex';
+                const nameInput = document.getElementById('m-name');
+                const freqInput = document.getElementById('m-freq');
+                const qtyInput = document.getElementById('m-qty');
+                if (nameInput) nameInput.value = '';
+                if (freqInput) freqInput.value = '1-0-1';
+                if (qtyInput) qtyInput.value = '30';
+                setTimeout(() => { if (nameInput) nameInput.focus(); }, 120);
+            }
+        }
+
+        function closeManualMedModal() {
+            const modal = document.getElementById('manual-med-overlay');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function submitManualMed(event) {
+            if (event) event.preventDefault();
+            const nameEl = document.getElementById('m-name');
+            const freqEl = document.getElementById('m-freq');
+            const qtyEl = document.getElementById('m-qty');
+            if (!nameEl) return;
+
+            const nameVal = nameEl.value.trim();
+            if (!nameVal) {
+                showToast('Please enter a medication name and strength.');
+                return;
+            }
+
+            const freqVal = freqEl ? freqEl.value.trim() : '1-0-1';
+            const qtyVal = parseInt(qtyEl ? qtyEl.value : 30, 10) || 30;
+
+            const timing = calculateTimingFromSig(freqVal);
+            const dosage = extractDosage(nameVal, '');
+
+            const newMed = {
+                name: nameVal,
+                dosage: dosage,
+                sig: freqVal,
+                frequency: freqVal,
+                qty: qtyVal,
+                timing: timing,
+                _baseName: nameVal.replace(/\s+\d+.*$/, '').trim()
+            };
+
+            if (!Array.isArray(_pendingApprovalMeds)) _pendingApprovalMeds = [];
+            _pendingApprovalMeds.push(newMed);
+
+            closeManualMedModal();
+            showApprovalModal(_pendingApprovalMeds, _pendingApprovalSource || 'Custom Manual Entry');
+            showToast(`✓ Added ${nameVal} to prescription review.`);
         }
 
         function commitApproval() {
@@ -3424,7 +3747,16 @@
             }
 
             if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+                const hdConstraints = {
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1920, min: 1280 },
+                        height: { ideal: 1080, min: 720 }
+                    },
+                    audio: false
+                };
+                navigator.mediaDevices.getUserMedia(hdConstraints)
+                    .catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }))
                     .then(stream => {
                         _cameraStream = stream;
                         video.srcObject = stream;
@@ -3432,7 +3764,7 @@
                         idle.style.display = 'none';
                         if (stopBtn) stopBtn.style.display = 'inline-flex';
                         if (viewfinder) viewfinder.style.borderColor = '#3b82f6';
-                        showToast('Camera live — tap Capture again to snap.');
+                        showToast('HD Camera active — tap Capture again to snap.');
                     })
                     .catch(err => {
                         console.warn('Camera error:', err.message);
@@ -3449,10 +3781,18 @@
             const video = document.getElementById('camera-video');
             if (!video || !_cameraStream) { runOcrScan(); return; }
 
+            // High-Resolution Camera Capture: Pull high-definition video frames onto canvas scaling to max available resolution
+            const maxW = video.videoWidth || 1920;
+            const maxH = video.videoHeight || 1080;
             const canvas = document.createElement('canvas');
-            canvas.width = video.videoWidth || 640;
-            canvas.height = video.videoHeight || 480;
-            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.width = maxW;
+            canvas.height = maxH;
+            const ctx = canvas.getContext('2d', { alpha: false });
+            if (ctx) {
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(video, 0, 0, maxW, maxH);
+            }
 
             stopCamera();
 
@@ -3462,23 +3802,41 @@
 
             if (laser && statusLabel) {
                 statusLabel.className = 'ocr-status-text ocr-status-safe';
-                statusLabel.innerText = 'EXTRACTING TEXT FROM CAMERA SNAPSHOT...';
+                statusLabel.innerText = 'AI CLINICAL PARSER ANALYZING HD SNAPSHOT...';
                 laser.classList.add('active');
             }
-            showToast('Snapshot captured — running real OCR...');
+            showToast('HD Snapshot captured — processing with AI parser...');
 
             try {
-                const ocrText = await extractTextFromImage(canvas, msg => {
+                // 1. Extract real OCR text from crystal-clear canvas frame
+                let ocrText = '';
+                try {
+                    ocrText = await extractTextFromImage(canvas, msg => {
+                        if (statusLabel) statusLabel.innerText = msg;
+                    });
+                } catch (ocrErr) {
+                    console.error('Extraction error:', ocrErr);
+                }
+
+                // 2. Multi-Modal HD Image DataURL passed to Gemini AI Document Parser
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+                const mockFile = {
+                    name: 'camera_capture_hd.jpg',
+                    type: 'image/jpeg',
+                    dataUrl: dataUrl
+                };
+
+                const meds = await parsePrescriptionWithAI(mockFile, ocrText, msg => {
                     if (statusLabel) statusLabel.innerText = msg;
                 });
-                if (laser) laser.classList.remove('active');
 
-                const meds = parseMedicationsFromText(ocrText);
-                if (viewfinder) viewfinder.style.borderColor = (meds.length > 0) ? '#27ae60' : '#f59e0b';
-                showApprovalModal(meds, 'Camera Capture');
-            } catch (err) {
                 if (laser) laser.classList.remove('active');
-                showApprovalModal([], 'Camera Capture');
+                if (viewfinder) viewfinder.style.borderColor = (meds && meds.length > 0) ? '#27ae60' : '#f59e0b';
+                showApprovalModal(meds, 'HD Camera Capture');
+            } catch (err) {
+                console.error('Extraction error:', err);
+                if (laser) laser.classList.remove('active');
+                showApprovalModal([], 'HD Camera Capture');
             }
         }
 
@@ -3518,7 +3876,7 @@
         }
 
         // ── Direct AI Document Parser (Google Gemini API & Endpoint Integration) ─
-        const GEMINI_SYSTEM_PROMPT = "You are a clinical pharmacopeia assistant. Analyze the provided prescription document text or layout. Extract all prescribed medications, including exact Name, Dosage (e.g., 500mg), Frequency/Sig (e.g., 1 tablet daily, 1-0-1), and Quantity (e.g., Qty: 20 or default 30 if unspecified). Return the result strictly as a valid JSON array of objects with keys: name, dosage, sig, frequency, quantity. If no medications are found, return an empty array [].";
+        const GEMINI_SYSTEM_PROMPT = "You are an expert clinical pharmacopeia parser. Extracted documents often contain multiple medications across different lines or sections. Scan the entire text/image thoroughly and extract every single prescribed medication without exception. Return a valid JSON array with keys: name, dosage, sig, frequency, quantity.";
 
         function normalizeAiMedications(aiMeds) {
             if (!Array.isArray(aiMeds) || aiMeds.length === 0) return [];
@@ -3591,7 +3949,9 @@
 
             let base64Data = '';
             try {
-                if (file instanceof Blob || (typeof File !== 'undefined' && file instanceof File)) {
+                if (file && file.dataUrl) {
+                    base64Data = file.dataUrl;
+                } else if (file instanceof Blob || (typeof File !== 'undefined' && file instanceof File)) {
                     base64Data = await new Promise((resolve) => {
                         const reader = new FileReader();
                         reader.onload = e => resolve(e.target ? e.target.result : '');

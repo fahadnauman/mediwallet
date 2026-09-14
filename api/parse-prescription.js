@@ -1,7 +1,7 @@
 // Serverless API Endpoint: /api/parse-prescription
 // Powered by Google Gemini API (gemini-1.5-flash) with clinical fallback
 
-const SYSTEM_PROMPT = `You are a clinical pharmacopeia assistant. Analyze the provided prescription document text or layout. Extract all prescribed medications, including exact Name, Dosage (e.g., 500mg), Frequency/Sig (e.g., 1 tablet daily, 1-0-1), and Quantity (e.g., Qty: 20 or default 30 if unspecified). Return the result strictly as a valid JSON array of objects with keys: name, dosage, sig, frequency, quantity. If no medications are found, return an empty array [].`;
+const SYSTEM_PROMPT = `You are an expert clinical pharmacopeia parser. Extracted documents often contain multiple medications across different lines or sections. Scan the entire text/image thoroughly and extract every single prescribed medication without exception. Return a valid JSON array with keys: name, dosage, sig, frequency, quantity. If no medications are found, return an empty array [].`;
 
 // Comprehensive 150+ drug pharmacopeia for clinical fallback parsing
 const CLINICAL_CATALOG = [
