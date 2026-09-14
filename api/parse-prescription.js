@@ -178,14 +178,15 @@ async function callGeminiApi(apiKey, { fileData, mimeType, rawText }) {
     return Array.isArray(parsed) ? parsed : [];
 }
 
-async function parsePrescriptionDocument({ fileData, mimeType, fileName, rawText, apiKey }) {
+async function parsePrescriptionDocument({ fileData, mimeType, fileName, rawText, text, apiKey }) {
     const effectiveKey = apiKey || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+    const documentText = rawText || text || '';
 
     // 1. If Gemini API key is available, call Gemini API
     if (effectiveKey) {
         try {
             console.log('[AI Parser] Calling Google Gemini 1.5 Flash API...');
-            const aiMeds = await callGeminiApi(effectiveKey, { fileData, mimeType, rawText });
+            const aiMeds = await callGeminiApi(effectiveKey, { fileData, mimeType, rawText: documentText });
             console.log(`[AI Parser] Gemini extracted ${aiMeds.length} medications.`);
             return aiMeds;
         } catch (err) {
@@ -197,7 +198,7 @@ async function parsePrescriptionDocument({ fileData, mimeType, fileName, rawText
     }
 
     // 2. Fallback to clinical pharmacopeia parser
-    let textToParse = rawText || '';
+    let textToParse = documentText;
     if (!textToParse && fileData) {
         try {
             let base64 = fileData.includes(',') ? fileData.split(',')[1] : fileData;
