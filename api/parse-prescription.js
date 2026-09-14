@@ -218,7 +218,7 @@ async function parsePrescriptionDocument({ fileData, mimeType, fileName, rawText
 module.exports = async function handler(req, res) {
     // CORS headers
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
     if (req.method === 'OPTIONS') {
@@ -227,16 +227,34 @@ module.exports = async function handler(req, res) {
         return;
     }
 
+    // Method Check Safeguard: Friendly message for GET requests (e.g. browser URL checks)
+    if (req.method === 'GET') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+            status: 'API active. Send a POST request with prescription file payload.',
+            endpoint: '/api/parse-prescription',
+            method: 'GET',
+            supportedMethods: ['POST'],
+            examplePayload: {
+                rawText: 'Rx: Metformin 500mg PO BID Qty: 60'
+            }
+        }));
+        return;
+    }
+
     if (req.method !== 'POST') {
         res.writeHead(405, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Method not allowed. Use POST.' }));
+        res.end(JSON.stringify({
+            error: 'Method not allowed. Use POST.',
+            status: 'API active. Send a POST request with prescription file payload.'
+        }));
         return;
     }
 
     try {
         let body = req.body;
         if (typeof body === 'string') {
-            body = JSON.parse(body);
+            try { body = JSON.parse(body); } catch (e) { body = { rawText: body }; }
         } else if (!body) {
             // Read stream
             body = await new Promise((resolve, reject) => {
@@ -244,13 +262,13 @@ module.exports = async function handler(req, res) {
                 req.on('data', chunk => { data += chunk; });
                 req.on('end', () => {
                     try { resolve(JSON.parse(data || '{}')); }
-                    catch (e) { resolve({}); }
+                    catch (e) { resolve({ rawText: data || '' }); }
                 });
                 req.on('error', reject);
             });
         }
 
-        const medications = await parsePrescriptionDocument(body);
+        const medications = await parsePrescriptionDocument(body || {});
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
             success: true,

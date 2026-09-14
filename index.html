@@ -3974,9 +3974,13 @@
 
             // 1. Try Server API Endpoint: /api/parse-prescription
             try {
+                console.log('[AI Parser] Dispatching POST request to /api/parse-prescription with payload...');
                 const res = await fetch('/api/parse-prescription', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
                     body: JSON.stringify(payload)
                 });
                 if (res.ok) {
@@ -3985,9 +3989,12 @@
                         console.log(`[AI Parser] Received ${data.medications.length} items from AI endpoint`);
                         aiMeds = data.medications;
                     }
+                } else {
+                    const errData = await res.json().catch(() => ({}));
+                    console.warn('[AI Parser] /api/parse-prescription returned HTTP', res.status, errData);
                 }
             } catch (apiErr) {
-                console.warn('[AI Parser] /api/parse-prescription unreachable or error:', apiErr);
+                console.warn('[AI Parser] /api/parse-prescription unreachable or network error:', apiErr);
             }
 
             // 2. Client-side Gemini fallback if direct API key is stored
