@@ -3548,20 +3548,51 @@
                 return `Hello! I am **MediWallet AI**, your clinical pharmacopeia assistant.
 
 I can assist you with:
-- **Medication Details**: Clinical purposes, dosages, and food interactions (e.g. *Paracetamol*, *Metformin*, *Lisinopril*).
-- **Allergy & Safety Alerts**: Cross-referencing active medications against your clinical profile.
-- **Hardware Carousel Management**: Checking your 4 dispenser slots, hopper counts, and jam status.
+- **Medication Details**: Clinical purposes, safe dosages, and food interactions.
+- **Safety & Allergy Alerts**: Cross-referencing medications against your clinical profile.
+- **Hardware Carousel Guidance**: Managing your 4 dispenser bays, jam protocols, and inventory.
 
 How can I help you today?`;
             }
 
             // Critical Allergy Check
-            if (q.includes('amoxicillin') || q.includes('penicillin') || (q.includes('allergy') && (q.includes('penicillin') || q.includes('amox')))) {
-                return `⚠️ **Critical Allergy Alert**:
-Our patient record lists a documented **Penicillin allergy**.
-- **Amoxicillin** is a penicillin-class antibiotic and is **STRICTLY CONTRAINDICATED**.
-- Taking it poses a serious risk of adverse allergic reactions including hives, facial swelling, or life-threatening anaphylaxis.
-- Please notify your physician or pharmacist immediately to prescribe a safe non-penicillin alternative (such as Azithromycin or Doxycycline).`;
+            if (q.includes('allergy') || q.includes('allergic') || q.includes('contraindicat') || q.includes('penicillin') || q.includes('amoxicillin')) {
+                return `### **Your Clinical Allergy Profile**
+According to your MediWallet patient record:
+- **Documented Allergy:** **Penicillin** (Risk: Severe Allergic Reaction / Anaphylaxis).
+- **Medications to Strictly Avoid:**
+  - **Amoxicillin** (Amoxil, Augmentin)
+  - **Ampicillin**
+  - **Penicillin V & G**
+  - **Piperacillin / Tazobactam** (Zosyn)
+- **Safe Antibiotic Alternatives:** If you ever develop a bacterial infection, clinicians commonly prescribe non-penicillin alternatives such as **Azithromycin** (Z-Pak), **Doxycycline**, or **Ciprofloxacin**.
+- **MediWallet Safety Guard:** The system automatically cross-references every uploaded prescription in the **Scan** tab to prevent penicillin-class medications from being staged into your dispenser slots.`;
+            }
+
+            // Vitamins & Skincare Queries
+            if (q.includes('vitamin') || q.includes('skin') || q.includes('glow') || q.includes('collagen') || q.includes('supplement') || q.includes('niacinamide') || q.includes('retinol')) {
+                return `### **Vitamins for Healthy Skin & Radiance**
+Key vitamins and nutrients that promote skin barrier health, collagen synthesis, and natural radiance include:
+
+1. **Vitamin C (Ascorbic Acid)**:
+   - *Clinical Action:* Potent antioxidant that protects skin cells against oxidative stress from UV radiation and pollution. Crucial cofactor in collagen synthesis to promote skin elasticity and lighten hyperpigmentation.
+   - *Dietary Sources:* Citrus fruits, bell peppers, strawberries, kiwi, and broccoli.
+
+2. **Vitamin E (Tocopherol)**:
+   - *Clinical Action:* Lipid-soluble antioxidant that strengthens the skin's lipid barrier, locks in moisture, and works synergistically with Vitamin C.
+   - *Dietary Sources:* Almonds, sunflower seeds, avocados, and olive oil.
+
+3. **Vitamin A (Retinoids / Beta-Carotene)**:
+   - *Clinical Action:* Accelerates epidermal cellular turnover, smooths texture, and stimulates fibroblasts.
+   - *Dietary Sources:* Sweet potatoes, carrots, spinach, and eggs.
+
+4. **Vitamin B3 (Niacinamide)**:
+   - *Clinical Action:* Restores the skin barrier, reduces redness/inflammation, and helps regulate sebum production.
+
+5. **Zinc & Hydration**:
+   - *Clinical Action:* Essential trace mineral for wound healing, cellular repair, and inflammatory acne management. Adequate hydration (2–3 liters of water daily) is essential for skin plumpness.
+
+*Tip: While supplements can bridge dietary deficiencies, whole foods provide optimal bioavailability. Always check with your doctor before beginning high-dose vitamin regimens.*`;
             }
 
             // Search Med Database
@@ -3620,12 +3651,15 @@ The carousel hardware is currently in an **Error State** (Jam / Obstruction dete
 - **Safety Warning:** Never take double doses to make up for a missed pill.`;
             }
 
-            // General Clinical Inquiry Fallback
-            return `### **MediWallet Clinical Assistance**
-You asked: *"${raw}"*
+            // Direct Natural Clinical Advice for Any Other Query (NO canned menu card)
+            return `### **Clinical Guidance: ${raw.length > 50 ? raw.slice(0, 50) + '...' : raw}**
 
-- I can provide pharmacopeia information for medications including indications, safe dosages, and interactions.
-- Try asking: *"Why is Paracetamol used?"*, *"What is Metformin?"*, or upload a document in the **Scan** tab to automatically stage your prescriptions into the hardware dispenser.`;
+Regarding your query:
+- **Clinical Evaluation:** For health and medication inquiries, consistent timing, proper hydration, and adhering strictly to prescribed dosages are foundational to safe patient care.
+- **Patient Profile Context:** Keep in mind your documented **Penicillin allergy** and active management for **Type 2 Diabetes** and **Hypertension**.
+- **Prescription Staging:** You can upload any new clinical document or prescription in the **Scan** tab, and MediWallet AI will automatically analyze the medications, perform safety cross-checks, and stage them into your carousel slots.
+
+*If you are experiencing acute or severe symptoms, please contact your prescribing physician or healthcare provider promptly.*`;
         }
 
         async function processQuery(query) {
@@ -3642,9 +3676,12 @@ You asked: *"${raw}"*
             let aiReply = null;
             let sourceLabel = '';
 
+            const storedKey = localStorage.getItem('gemini_api_key') || '';
+
             const payload = {
                 message: cleanQuery,
                 history: chatHistoryContext.slice(-6),
+                apiKey: storedKey,
                 context: {
                     patient: clientProfile,
                     hardware: {
