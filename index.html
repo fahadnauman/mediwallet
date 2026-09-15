@@ -1172,32 +1172,191 @@
         @keyframes pulseMic { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); } 70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(229, 62, 62, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); } }
         .mic-status { margin-top: 15px; font-weight: 700; color: #999; font-size: 0.9rem; }
         
-        .voice-input-container { display: flex; gap: 10px; margin-bottom: 30px; }
+        .voice-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
         .voice-input {
-            flex: 1; padding: 12px 16px; border: 1px solid #e2e8f0;
-            border-radius: 20px; font-size: 0.9rem; font-family: inherit;
-            background: #f8fafc; outline: none;
+            flex: 1;
+            padding: 12px 18px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: #ffffff;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            transition: all 0.2s ease;
+            color: #0f172a;
         }
-        .voice-input:focus { border-color: var(--color-navy); }
+        .voice-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            background: #ffffff;
+        }
         .voice-submit {
-            background: var(--color-navy); color: white; border: none;
-            width: 44px; height: 44px; border-radius: 50%; display: flex;
-            align-items: center; justify-content: center; cursor: pointer;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
         }
-        
-        .chat-container { display: flex; flex-direction: column; gap: 15px; }
+        .voice-submit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+        .voice-submit:active {
+            transform: scale(0.95);
+        }
+
+        /* ── Modern Polished Chat UI ── */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth;
+        }
         .chat-bubble {
-            padding: 16px 20px; border-radius: 20px; font-size: 0.9rem; line-height: 1.4;
-            max-width: 85%; animation: slideUp 0.3s ease-out forwards;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            max-width: 88%;
+            animation: slideUp 0.25s ease-out forwards;
+            word-break: break-word;
         }
         .user-bubble {
-            background: #f1f5f9; color: var(--color-navy); font-weight: 600;
-            align-self: flex-end; border-bottom-right-radius: 4px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-weight: 500;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
         }
         .ai-bubble {
-            background: var(--color-navy); color: white; font-weight: 400;
-            align-self: flex-start; border-bottom-left-radius: 4px;
-            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.2);
+            background: #0f172a;
+            color: #f8fafc;
+            font-weight: 400;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+            border: 1px solid #1e293b;
+        }
+        .ai-bubble strong {
+            color: #93c5fd;
+            font-weight: 700;
+        }
+        .ai-bubble h2, .ai-bubble h3, .ai-bubble h4 {
+            color: #60a5fa;
+            font-size: 0.96rem;
+            font-weight: 800;
+            margin: 6px 0 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ai-bubble ul {
+            margin: 6px 0 6px 18px;
+            padding: 0;
+        }
+        .ai-bubble li {
+            margin-bottom: 4px;
+        }
+        .ai-bubble em {
+            color: #cbd5e1;
+        }
+        .ai-source-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Typing Indicator */
+        .ai-typing-bubble {
+            background: #1e293b;
+            color: #94a3b8;
+            align-self: flex-start;
+            border-radius: 18px 18px 18px 4px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            border: 1px solid #334155;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            animation: slideUp 0.25s ease-out forwards;
+        }
+        .typing-dots {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+        }
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            background: #38bdf8;
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounceDots 1.4s infinite ease-in-out both;
+        }
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0s; }
+        @keyframes bounceDots {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.35; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Suggested Prompt Chips */
+        .chat-quick-prompts {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .chat-quick-prompts::-webkit-scrollbar { display: none; }
+        .quick-prompt-btn {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .quick-prompt-btn:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+            transform: translateY(-1px);
         }
         @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
@@ -2270,15 +2429,37 @@
                 <div class="mic-status" id="mic-status">Tap to Listen</div>
             </div>
 
-            <div class="chat-container" id="chat-history" style="height: 250px; overflow-y: auto; padding-right: 10px; margin-bottom: 20px;">
+            <div class="chat-container" id="chat-history" style="height: 300px; max-height: 380px; overflow-y: auto; padding: 12px 6px; margin-bottom: 12px;">
                 <div class="chat-bubble ai-bubble">
-                    Hello! I am your AI Health Assistant. Ask me about any medication to learn about its purpose, dosage, and timing. You can also ask about your hardware status.
+                    <div style="font-weight:700; color:#93c5fd; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-sparkles"></i> Welcome to MediWallet AI
+                    </div>
+                    I am your clinical pharmacopeia assistant powered by <strong>Google Gemini 1.5 Flash</strong>. You can ask me about medication dosages, daily schedules, food interactions, allergy safety checks, or hardware carousel status.
+                    <div class="ai-source-badge"><i class="fa-solid fa-shield-halved"></i> Clinical Intelligence</div>
                 </div>
             </div>
 
-            <div class="voice-input-container" style="margin-bottom: 20px;">
-                <input type="text" id="voice-text-input" class="voice-input" placeholder="Type a command or medication name..." onkeypress="handleVoiceInput(event)">
-                <button class="voice-submit" onclick="submitVoiceText()"><i class="fa-solid fa-paper-plane"></i></button>
+            <!-- Quick Suggestion Chips -->
+            <div class="chat-quick-prompts">
+                <button type="button" class="quick-prompt-btn" onclick="sendQuickPrompt('What is Metformin used for and when should I take it?')">
+                    <i class="fa-solid fa-pills" style="color:#38bdf8;"></i> Metformin Guide
+                </button>
+                <button type="button" class="quick-prompt-btn" onclick="sendQuickPrompt('Can I take Amoxicillin with a Penicillin allergy?')">
+                    <i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> Allergy Check
+                </button>
+                <button type="button" class="quick-prompt-btn" onclick="sendQuickPrompt('What is the current carousel hardware status?')">
+                    <i class="fa-solid fa-microchip" style="color:#10b981;"></i> Device Status
+                </button>
+                <button type="button" class="quick-prompt-btn" onclick="sendQuickPrompt('Explain my daily medication schedule.')">
+                    <i class="fa-solid fa-clock" style="color:#f59e0b;"></i> Daily Schedule
+                </button>
+            </div>
+
+            <div class="voice-input-container">
+                <input type="text" id="voice-text-input" class="voice-input" placeholder="Ask MediWallet AI about meds, schedules, safety..." onkeypress="handleVoiceInput(event)" autocomplete="off">
+                <button type="button" class="voice-submit" id="voice-submit-btn" onclick="submitVoiceText()" title="Send Message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
             </div>
 
             <div class="intelligence-card" style="margin-bottom: 20px;">
@@ -2359,12 +2540,90 @@
             'atorvastatin': { desc: 'A statin medication.', purpose: 'Lowers "bad" cholesterol and triglycerides.', timing: 'Usually taken in the evening.', dosage: '20mg, follow doctor instructions.' }
         };
 
-        function addChatBubble(text, isUser) {
+        // ── Conversation State for Live AI Chat ───────────────────
+        let chatHistoryContext = [];
+
+        function formatAiMarkdown(rawText) {
+            if (!rawText) return '';
+            let s = String(rawText)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            // Headers
+            s = s.replace(/^### (.*$)/gim, '<h4 style="color:#93c5fa; margin:8px 0 4px 0; font-weight:800;">$1</h4>');
+            s = s.replace(/^## (.*$)/gim, '<h3 style="color:#60a5fa; margin:10px 0 6px 0; font-weight:800;">$1</h3>');
+            s = s.replace(/^# (.*$)/gim, '<h2 style="color:#bfdbfe; margin:12px 0 6px 0; font-weight:900;">$1</h2>');
+
+            // Bold & Italics
+            s = s.replace(/\*\*(.*?)\*\*/g, '<strong style="color:#93c5fd; font-weight:700;">$1</strong>');
+            s = s.replace(/\*([^\*\n]+)\*/g, '<em style="color:#cbd5e1;">$1</em>');
+
+            // Bullet Lists
+            const lines = s.split('\n');
+            let out = [];
+            let inUl = false;
+
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                let trimmed = line.trim();
+                if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+                    if (!inUl) {
+                        out.push('<ul style="margin:4px 0 6px 18px; padding:0;">');
+                        inUl = true;
+                    }
+                    out.push(`<li style="margin-bottom:3px;">${trimmed.slice(2)}</li>`);
+                } else {
+                    if (inUl) {
+                        out.push('</ul>');
+                        inUl = false;
+                    }
+                    out.push(line);
+                }
+            }
+            if (inUl) out.push('</ul>');
+
+            s = out.join('\n');
+            s = s.replace(/\n(?!(?:<\/ul>|<ul|<li|<\/li>|<h[234]>|<\/h[234]>))/g, '<br>');
+            return s;
+        }
+
+        function showChatTypingIndicator() {
+            removeChatTypingIndicator();
             const container = document.getElementById('chat-history');
-            if(!container) return;
+            if (!container) return;
+            const indicator = document.createElement('div');
+            indicator.id = 'chat-typing-indicator';
+            indicator.className = 'ai-typing-bubble';
+            indicator.innerHTML = `
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+                <span>MediWallet AI is thinking...</span>
+            `;
+            container.appendChild(indicator);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeChatTypingIndicator() {
+            const indicator = document.getElementById('chat-typing-indicator');
+            if (indicator) indicator.remove();
+        }
+
+        function addChatBubble(text, isUser, sourceBadge) {
+            const container = document.getElementById('chat-history');
+            if (!container) return;
             const bubble = document.createElement('div');
             bubble.className = 'chat-bubble ' + (isUser ? 'user-bubble' : 'ai-bubble');
-            bubble.innerHTML = text;
+
+            if (isUser) {
+                bubble.textContent = text;
+            } else {
+                let contentHtml = formatAiMarkdown(text);
+                if (sourceBadge) {
+                    contentHtml += `<div class="ai-source-badge"><i class="fa-solid fa-sparkles"></i> ${escapeHtml(sourceBadge)}</div>`;
+                }
+                bubble.innerHTML = contentHtml;
+            }
+
             container.appendChild(bubble);
             container.scrollTop = container.scrollHeight;
         }
@@ -2981,91 +3240,188 @@
         }
         
         function handleVoiceInput(e) {
-            if(e.key === 'Enter') submitVoiceText();
+            if (e.key === 'Enter') submitVoiceText();
         }
-        
+
+        function sendQuickPrompt(promptText) {
+            const input = document.getElementById('voice-text-input');
+            if (input) input.value = promptText;
+            submitVoiceText();
+        }
+
         function submitVoiceText() {
             const input = document.getElementById('voice-text-input');
+            if (!input) return;
             const val = input.value.trim();
-            if(!val) return;
-            
-            input.value = '';
-            
-            setTimeout(() => {
-                processQuery(val);
-            }, 300);
-        }
-        
-        function processQuery(query) {
-            const q = query.toLowerCase();
-            let aiMsg = "I couldn't understand that. You can ask about status, inventory, history, or a medication like Metformin.";
-            
-            let foundMed = false;
+            if (!val) return;
 
-            if (q.includes('safe') || q.includes('allergy') || q.includes('conflict') || q.includes('amoxicillin') || q.includes('penicillin')) {
-                foundMed = true;
-                if (q.includes('amoxicillin') || q.includes('penicillin')) {
-                    aiMsg = `<span style="color:#e53e3e; font-weight:bold;">CRITICAL WARNING:</span> Amoxicillin contains Penicillin. Your Clinical Profile indicates a severe Penicillin allergy. DO NOT take this medication.`;
-                } else if (q.includes('metformin')) {
-                    aiMsg = `Metformin is safe and aligns with your Clinical Profile (Condition: Type 2 Diabetes).`;
-                } else {
-                    aiMsg = `Please specify the medication you want to check for safety against your Clinical Profile.`;
+            input.value = '';
+            processQuery(val);
+        }
+
+        async function callClientGeminiChat(apiKey, message, history) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+            const contents = [];
+            if (Array.isArray(history)) {
+                for (const item of history.slice(-6)) {
+                    contents.push({
+                        role: item.role === 'user' ? 'user' : 'model',
+                        parts: [{ text: item.text }]
+                    });
                 }
             }
+            contents.push({
+                role: 'user',
+                parts: [{ text: message }]
+            });
 
-            if(!foundMed) {
-                for(let key in medDatabase) {
-                if(q.includes(key)) {
-                    foundMed = true;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    system_instruction: {
+                        parts: [{ text: "You are MediWallet AI, a helpful and concise clinical assistant. Help users understand their medication schedules, answer health-related queries safely, and guide them through their device management." }]
+                    },
+                    contents,
+                    generationConfig: { temperature: 0.3, maxOutputTokens: 800 }
+                })
+            });
+            if (!res.ok) throw new Error('Client Gemini request failed');
+            const data = await res.json();
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
+        function generateClinicalFallback(query) {
+            const q = query.toLowerCase();
+
+            if (q.includes('amoxicillin') || q.includes('penicillin') || q.includes('allergy') || q.includes('allergic')) {
+                return `⚠️ **Critical Allergy Alert**:
+Our patient record lists a documented **Penicillin allergy**.
+- **Amoxicillin** is a penicillin-class antibiotic and is **strictly contraindicated**.
+- Taking it poses a serious risk of adverse allergic reactions including hives, facial swelling, or anaphylaxis.
+- Please notify your physician or pharmacist immediately to prescribe a safe non-penicillin alternative (such as Azithromycin or Doxycycline).`;
+            }
+
+            for (const key in medDatabase) {
+                if (q.includes(key)) {
                     const info = medDatabase[key];
-                    aiMsg = `<strong>${key.toUpperCase()}</strong><br>
-                    <strong>What it is:</strong> ${info.desc}<br>
-                    <strong>Purpose:</strong> ${info.purpose}<br>
-                    <strong>Timing:</strong> ${info.timing}<br>
-                    <strong>Dosage:</strong> ${info.dosage}`;
-                    
+                    let out = `### **${key.toUpperCase()}**
+- **Clinical Purpose:** ${info.purpose}
+- **Standard Dosage:** ${info.dosage}
+- **Recommended Schedule:** ${info.timing}
+- **Description:** ${info.desc}`;
+
                     let loadedSlot = -1;
                     let qtyLeft = 0;
-                    for(let i=1; i<=4; i++) {
+                    for (let i = 1; i <= 4; i++) {
                         const slot = document.getElementById(`slot-${i}`);
-                        if(slot && slot.querySelector('.slot-med').innerText.toLowerCase().includes(key)) {
+                        if (slot && slot.querySelector('.slot-med').innerText.toLowerCase().includes(key)) {
                             loadedSlot = i;
                             qtyLeft = parseInt(slot.getAttribute('data-qty') || 0);
                         }
                     }
-                    if(loadedSlot !== -1) {
-                        aiMsg += `<br><br><span style="color:#f6ad55"><em>Hardware Sync:</em></span> You have ${qtyLeft} pills of ${key} loaded in Slot ${loadedSlot}.`;
+                    if (loadedSlot !== -1) {
+                        out += `\n\n*Hardware Sync: You currently have **${qtyLeft} pills** of ${key} loaded in **Slot ${loadedSlot}**.*`;
                     }
-                    break;
-                }
+                    return out;
                 }
             }
 
-            if(!foundMed) {
-                if (q.includes('status') || q.includes('error') || q.includes('jam') || q.includes('hardware')) {
-                    if(isErrorState) aiMsg = "CRITICAL ALERT: The hardware is currently in an Error State. A jam was detected. Please check the physical carousel.";
-                    else aiMsg = "System status is Nominal. The carousel is locked and ready for the next dispense cycle.";
+            if (q.includes('status') || q.includes('error') || q.includes('jam') || q.includes('hardware') || q.includes('device')) {
+                if (isErrorState) {
+                    return `⚠️ **CRITICAL HARDWARE ALERT**:
+The carousel hardware is currently in an **Error State** (Jam / Obstruction detected).
+- Physical dispensing has been paused for safety.
+- Please inspect the carousel hopper or run the **Jam Clearance Protocol** in the Hardware tab.`;
                 }
-                else if (q.includes('inventory') || q.includes('low') || q.includes('enough') || q.includes('stock')) {
-                    if(pillsLeftCount < 5) aiMsg = `Warning: Inventory is low. There are only ${pillsLeftCount} pills left in the central hopper.`;
-                    else aiMsg = `Inventory is healthy. You have ${pillsLeftCount} pills left, which is sufficient for upcoming schedules.`;
-                }
-                else if (q.includes('history') || q.includes('last') || q.includes('dispense') || q.includes('time')) {
-                    if(activityLogs.length > 0) {
-                        const lastLog = activityLogs[0];
-                        if (lastLog.type === 'error') aiMsg = `The last recorded event was an ERROR at ${lastLog.time}.`;
-                        else aiMsg = `The last successful dispense occurred today at ${lastLog.time}.`;
-                    } else {
-                        aiMsg = "There is no dispensing history recorded for today yet.";
+                return `### **MediWallet Hardware Status**
+- **Carousel Mechanism:** Locked & Calibrated (Nominal).
+- **Physical Dispenser Slots:** 4 active bays with illuminated status rings.
+- **Hopper Count:** **${pillsLeftCount} pills** remaining in central storage.`;
+            }
+
+            if (q.includes('schedule') || q.includes('time') || q.includes('when') || q.includes('daily')) {
+                return `### **Daily Medication Schedule**
+- **Morning (8:00 AM):** Take Metformin 500mg and Lisinopril with breakfast and plenty of water.
+- **Evening (8:00 PM):** Take Atorvastatin 20mg with dinner or at bedtime.
+- **Current Adherence:** Tracked at **92%** on schedule.`;
+            }
+
+            return `Hello! I am **MediWallet AI**, your clinical pharmacopeia assistant.
+
+I can assist you with:
+- **Medication Details**: Purpose, dosage recommendations, and food interactions.
+- **Allergy & Safety Checks**: Cross-referencing against your clinical profile.
+- **Device Management**: Status of your 4 carousel dispenser slots and pill inventory.
+
+How can I help you today?`;
+        }
+
+        async function processQuery(query) {
+            if (!query || !query.trim()) return;
+            const cleanQuery = query.trim();
+
+            // 1. Append User Message Bubble
+            addChatBubble(cleanQuery, true);
+            chatHistoryContext.push({ role: 'user', text: cleanQuery });
+
+            // 2. Show Animated Typing Indicator
+            showChatTypingIndicator();
+
+            let aiReply = null;
+            let sourceLabel = '';
+
+            const payload = {
+                message: cleanQuery,
+                history: chatHistoryContext.slice(-6),
+                context: {
+                    patient: clientProfile,
+                    hardware: {
+                        status: isErrorState ? 'Jam / Error Alert' : 'Locked & Nominal',
+                        pillsLeft: pillsLeftCount
                     }
                 }
+            };
+
+            // 3. Dispatch to Server Endpoint: /api/chat
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.success && data.reply) {
+                        aiReply = data.reply;
+                        sourceLabel = data.source === 'gemini-1.5-flash' ? 'Gemini 1.5 Flash' : 'MediWallet AI';
+                    }
+                }
+            } catch (err) {
+                console.warn('[AI Chat] Server /api/chat call failed, checking client fallback:', err);
             }
-            
-            addChatBubble(`"${query}"`, true);
-            
-            setTimeout(() => {
-                addChatBubble(aiMsg, false);
-            }, 800);
+
+            // 4. Client-side Gemini fallback if direct API key is stored
+            const directApiKey = localStorage.getItem('gemini_api_key');
+            if (aiReply === null && directApiKey) {
+                try {
+                    aiReply = await callClientGeminiChat(directApiKey, cleanQuery, chatHistoryContext);
+                    sourceLabel = 'Gemini 1.5 Flash (Direct)';
+                } catch (clientErr) {
+                    console.warn('[AI Chat] Client Gemini fallback failed:', clientErr);
+                }
+            }
+
+            // 5. Intelligent Clinical Intelligence Fallback if network or API key unavailable
+            if (!aiReply) {
+                aiReply = generateClinicalFallback(cleanQuery);
+                sourceLabel = 'Clinical Intelligence';
+            }
+
+            // 6. Remove Typing Indicator & Render AI Bubble
+            removeChatTypingIndicator();
+            addChatBubble(aiReply, false, sourceLabel);
+            chatHistoryContext.push({ role: 'model', text: aiReply });
         }
 
         function showTab(tabId) {
