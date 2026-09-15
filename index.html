@@ -665,8 +665,11 @@
             30% { transform: translate(-50%, -120%) scale(1.2); opacity: 1; }
             100% { transform: translate(-50%, -200%) scale(1); opacity: 0; }
         }
+        /* ── Hardware Dispenser Slots: Distinct Themed Aesthetics ── */
         .slot-card {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-radius: 50%;
             display: flex;
             flex-direction: column;
@@ -674,49 +677,224 @@
             justify-content: center;
             text-align: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
             position: relative;
-            border: 4px solid transparent;
+            border: 3.5px solid transparent;
+            box-sizing: border-box;
+            user-select: none;
+            padding: 8px;
+        }
+        .slot-card:hover {
+            transform: scale(1.05);
+            z-index: 4;
         }
         .slot-card:active {
             transform: scale(0.95);
         }
-        .slot-empty { border-color: #e2e8f0; border-style: dashed; }
-        .slot-empty .placeholder-icon { display: block; }
-        .slot-empty .slot-text { display: none; }
         
         .placeholder-icon {
             display: none;
-            font-size: 2rem;
-            color: #cbd5e1;
-            opacity: 0.6;
+            font-size: 1.85rem;
+            transition: all 0.3s ease;
+        }
+        .slot-empty .placeholder-icon { display: block; }
+        .slot-empty .slot-text { display: none; }
+
+        .slot-num {
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 10px;
+            margin-bottom: 3px;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        .slot-med {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--color-navy);
+            margin-bottom: 2px;
+            max-width: 96px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .slot-qty {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #64748b;
         }
 
-        .active-spotlight {
-            filter: brightness(1.1);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2) !important;
-            z-index: 5;
+        /* ── Slot 1: Vibrant Cyan / Electric Blue (#00f5ff) ── */
+        #slot-1 {
+            border-color: #00f5ff;
+            box-shadow: 0 0 16px rgba(0, 245, 255, 0.42), inset 0 0 10px rgba(0, 245, 255, 0.15);
         }
+        #slot-1.slot-empty {
+            border-color: rgba(0, 245, 255, 0.65);
+            border-style: dashed;
+            background: rgba(0, 245, 255, 0.04);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+        }
+        #slot-1.slot-empty .placeholder-icon {
+            color: #00f5ff;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 6px rgba(0, 245, 255, 0.5));
+        }
+        #slot-1 .slot-num {
+            color: #0284c7;
+            background: rgba(0, 245, 255, 0.15);
+            border: 1px solid rgba(0, 245, 255, 0.45);
+        }
+        #slot-1:hover {
+            box-shadow: 0 0 24px rgba(0, 245, 255, 0.65), 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        #slot-1.active-spotlight {
+            border-color: #00f5ff !important;
+            box-shadow: 0 0 32px rgba(0, 245, 255, 0.95), inset 0 0 16px rgba(0, 245, 255, 0.35) !important;
+            transform: scale(1.08) !important;
+            z-index: 10;
+        }
+
+        /* ── Slot 2: Neon Purple / Magenta (#d946ef / #bf00ff) ── */
+        #slot-2 {
+            border-color: #d946ef;
+            box-shadow: 0 0 16px rgba(217, 70, 239, 0.42), inset 0 0 10px rgba(217, 70, 239, 0.15);
+        }
+        #slot-2.slot-empty {
+            border-color: rgba(217, 70, 239, 0.65);
+            border-style: dashed;
+            background: rgba(217, 70, 239, 0.04);
+            box-shadow: 0 0 10px rgba(217, 70, 239, 0.2);
+        }
+        #slot-2.slot-empty .placeholder-icon {
+            color: #d946ef;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 6px rgba(217, 70, 239, 0.5));
+        }
+        #slot-2 .slot-num {
+            color: #a21caf;
+            background: rgba(217, 70, 239, 0.15);
+            border: 1px solid rgba(217, 70, 239, 0.45);
+        }
+        #slot-2:hover {
+            box-shadow: 0 0 24px rgba(217, 70, 239, 0.65), 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        #slot-2.active-spotlight {
+            border-color: #d946ef !important;
+            box-shadow: 0 0 32px rgba(217, 70, 239, 0.95), inset 0 0 16px rgba(217, 70, 239, 0.35) !important;
+            transform: scale(1.08) !important;
+            z-index: 10;
+        }
+
+        /* ── Slot 3: Amber / Warm Gold (#f59e0b / #fbbf24) ── */
+        #slot-3 {
+            border-color: #f59e0b;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.42), inset 0 0 10px rgba(245, 158, 11, 0.15);
+        }
+        #slot-3.slot-empty {
+            border-color: rgba(245, 158, 11, 0.65);
+            border-style: dashed;
+            background: rgba(245, 158, 11, 0.04);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+        }
+        #slot-3.slot-empty .placeholder-icon {
+            color: #f59e0b;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+        }
+        #slot-3 .slot-num {
+            color: #b45309;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+        #slot-3:hover {
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.65), 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        #slot-3.active-spotlight {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 32px rgba(245, 158, 11, 0.95), inset 0 0 16px rgba(245, 158, 11, 0.35) !important;
+            transform: scale(1.08) !important;
+            z-index: 10;
+        }
+
+        /* ── Slot 4: Emerald / Mint Green (#10b981 / #34d399) ── */
+        #slot-4 {
+            border-color: #10b981;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.42), inset 0 0 10px rgba(16, 185, 129, 0.15);
+        }
+        #slot-4.slot-empty {
+            border-color: rgba(16, 185, 129, 0.65);
+            border-style: dashed;
+            background: rgba(16, 185, 129, 0.04);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+        }
+        #slot-4.slot-empty .placeholder-icon {
+            color: #10b981;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5));
+        }
+        #slot-4 .slot-num {
+            color: #047857;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+        #slot-4:hover {
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.65), 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        #slot-4.active-spotlight {
+            border-color: #10b981 !important;
+            box-shadow: 0 0 32px rgba(16, 185, 129, 0.95), inset 0 0 16px rgba(16, 185, 129, 0.35) !important;
+            transform: scale(1.08) !important;
+            z-index: 10;
+        }
+
+        /* Spotlight & Dimming States */
         .inactive-dim {
-            opacity: 0.4;
-            filter: grayscale(0.5);
+            opacity: 0.35;
+            filter: grayscale(0.55);
+            transform: scale(0.96);
         }
 
-        .error-lockdown .glow-green, .error-lockdown .glow-yellow {
-            border-color: #e53e3e !important;
-            box-shadow: 0 0 20px rgba(229, 62, 62, 0.4) !important;
+        /* Depletion & Error States */
+        .slot-card.glow-red {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.6), inset 0 0 12px rgba(239, 68, 68, 0.2) !important;
             animation: pulseError 1s infinite !important;
         }
-        @keyframes pulseError { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        .error-lockdown .slot-card {
+            border-color: #e53e3e !important;
+            box-shadow: 0 0 20px rgba(229, 62, 62, 0.5) !important;
+            animation: pulseError 1s infinite !important;
+        }
+        @keyframes pulseError { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
         @keyframes popLoad { 0% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
-        .glow-red { border-color: #e53e3e; box-shadow: 0 0 15px rgba(229, 62, 62, 0.4), inset 0 0 10px rgba(229, 62, 62, 0.1); animation: popLoad 0.4s ease-out; }
-        .glow-yellow { border-color: #d69e2e; box-shadow: 0 0 15px rgba(214, 158, 46, 0.4), inset 0 0 10px rgba(214, 158, 46, 0.1); animation: popLoad 0.4s ease-out; }
-        .glow-green { border-color: #27ae60; box-shadow: 0 0 15px rgba(39, 174, 96, 0.4), inset 0 0 10px rgba(39, 174, 96, 0.1); animation: popLoad 0.4s ease-out; }
-        
-        .slot-num { font-size: 0.7rem; font-weight: 700; color: #999; margin-bottom: 2px; }
-        .slot-med { font-size: 0.8rem; font-weight: 800; color: var(--color-navy); margin-bottom: 2px; }
-        .slot-qty { font-size: 0.75rem; font-weight: 600; color: #666; }
+
+        /* Assignment Modal Slot Badges */
+        .modal-slot-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        .modal-slot-badge.badge-slot-1 { background: rgba(0, 245, 255, 0.15); color: #0284c7; border: 1.5px solid #00f5ff; }
+        .modal-slot-badge.badge-slot-2 { background: rgba(217, 70, 239, 0.15); color: #a21caf; border: 1.5px solid #d946ef; }
+        .modal-slot-badge.badge-slot-3 { background: rgba(245, 158, 11, 0.15); color: #b45309; border: 1.5px solid #f59e0b; }
+        .modal-slot-badge.badge-slot-4 { background: rgba(16, 185, 129, 0.15); color: #047857; border: 1.5px solid #10b981; }
+
+        /* Hardware Unassigned Queue Assignment Buttons */
+        .hw-assign-slot-1 { background: #f0fdfa !important; border-color: #67e8f9 !important; color: #0891b2 !important; }
+        .hw-assign-slot-1:hover { background: #cffafe !important; border-color: #00f5ff !important; color: #0e7490 !important; }
+        .hw-assign-slot-2 { background: #fdf4ff !important; border-color: #f0abfc !important; color: #a21caf !important; }
+        .hw-assign-slot-2:hover { background: #fae8ff !important; border-color: #d946ef !important; color: #86198f !important; }
+        .hw-assign-slot-3 { background: #fffbeb !important; border-color: #fcd34d !important; color: #b45309 !important; }
+        .hw-assign-slot-3:hover { background: #fef3c7 !important; border-color: #f59e0b !important; color: #92400e !important; }
+        .hw-assign-slot-4 { background: #ecfdf5 !important; border-color: #6ee7b7 !important; color: #047857 !important; }
+        .hw-assign-slot-4:hover { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
         
         /* Telemetry Bar */
         .telemetry-bar {
@@ -1478,14 +1656,52 @@
             cursor: not-allowed;
         }
         .btn-hw-dispense {
-            background: #f0fdf4;
-            border-color: #86efac;
-            color: #15803d;
+            border-width: 1.5px;
+            font-weight: 700;
         }
-        .btn-hw-dispense:hover:not(:disabled) {
-            background: #dcfce7;
-            border-color: #22c55e;
-            color: #166534;
+        #btn-dispense-slot-1 {
+            background: #f0fdfa;
+            border-color: #67e8f9;
+            color: #0891b2;
+        }
+        #btn-dispense-slot-1:hover:not(:disabled) {
+            background: #cffafe;
+            border-color: #00f5ff;
+            color: #0e7490;
+            box-shadow: 0 4px 12px rgba(0, 245, 255, 0.28);
+        }
+        #btn-dispense-slot-2 {
+            background: #fdf4ff;
+            border-color: #f0abfc;
+            color: #a21caf;
+        }
+        #btn-dispense-slot-2:hover:not(:disabled) {
+            background: #fae8ff;
+            border-color: #d946ef;
+            color: #86198f;
+            box-shadow: 0 4px 12px rgba(217, 70, 239, 0.28);
+        }
+        #btn-dispense-slot-3 {
+            background: #fffbeb;
+            border-color: #fcd34d;
+            color: #b45309;
+        }
+        #btn-dispense-slot-3:hover:not(:disabled) {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+        }
+        #btn-dispense-slot-4 {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+            color: #047857;
+        }
+        #btn-dispense-slot-4:hover:not(:disabled) {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
         }
 
         /* Sensor Diagnostics HUD */
@@ -2210,7 +2426,11 @@
             }
 
             currentTargetSlot = slotNum;
-            document.getElementById('modal-slot-num').innerText = slotNum;
+            const slotNumEl = document.getElementById('modal-slot-num');
+            if (slotNumEl) {
+                slotNumEl.innerText = slotNum;
+                slotNumEl.className = `modal-slot-badge badge-slot-${slotNum}`;
+            }
             const list = document.getElementById('modal-inventory-list');
             list.innerHTML = '';
             
@@ -2646,7 +2866,7 @@
                     </div>
                     <div style="display:flex; gap:6px;">
                         ${firstEmptySlot ? `
-                            <button class="hw-queue-assign-btn" onclick="assignItemDirectly(${item.id}, ${firstEmptySlot})">
+                            <button class="hw-queue-assign-btn hw-assign-slot-${firstEmptySlot}" onclick="assignItemDirectly(${item.id}, ${firstEmptySlot})">
                                 <i class="fa-solid fa-arrow-right-to-bracket"></i> Slot ${firstEmptySlot}
                             </button>
                         ` : `
