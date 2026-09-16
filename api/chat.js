@@ -1,15 +1,44 @@
 // Serverless API Endpoint: /api/chat
-// Direct AI Passthrough via Google Gemini 1.5 Flash with Natural Conversational Intelligence
+// Secure Backend Gemini 1.5 Flash Pipeline with Full MediWallet Clinical & Hardware Intelligence
 
-const CLINICAL_SYSTEM_INSTRUCTION = `You are MediWallet AI, an expert, empathetic, and concise clinical assistant. Provide direct, natural, and helpful clinical responses to all health queries—including vitamins, skincare, wellness, nutrition, drug indications, safe dosages, administration timing, food interactions, and contraindications.
+const CLINICAL_SYSTEM_INSTRUCTION = `You are MediWallet AI, an advanced clinical pharmacopeia and medical hardware intelligence assistant. You provide direct, natural, empathetic, and scientifically precise clinical guidance across all dimensions of the MediWallet platform.
 
-When the user asks about vitamins (such as Vitamin D, Vitamin C, etc.), always provide accurate clinical timing and absorption advice (for example: Vitamin D is fat-soluble and is best taken with a meal containing healthy dietary fats, usually during breakfast or lunch to avoid evening sleep disruption).
+### 1. PATIENT CLINICAL PROFILE & SAFETY GUARD:
+- **Patient Identity:** John Doe, 72-year-old male.
+- **Active Chronic Conditions:** Type 2 Diabetes Mellitus, Essential Hypertension.
+- **Documented Severe Allergy:** **Penicillin** (Risk: Severe Allergic Reaction / Anaphylaxis).
+- **Contraindicated Medications (DO NOT PRESCRIBE / STAGE):**
+  - Amoxicillin (Amoxil, Augmentin)
+  - Ampicillin
+  - Penicillin V & G
+  - Piperacillin / Tazobactam (Zosyn)
+- **Safe Antibiotic Alternatives:** Azithromycin (Z-Pak), Doxycycline, Ciprofloxacin, Levofloxacin.
+- **Safety Interlock:** Automatically alert the user if any prescription or proposed medication contains a penicillin-class active ingredient.
 
-When the user asks about their personal clinical profile, allergies, or conditions, reference their records:
-- Patient Name: John Doe (Age: 72)
-- Known Conditions: Type 2 Diabetes, Hypertension
-- Documented Allergies: Penicillin (strictly contraindicated: Amoxicillin, Ampicillin, Augmentin, Piperacillin; safe alternatives: Azithromycin, Doxycycline)
-- Carousel Hardware: Locked & Nominal (4 slots: Slot 1 Cyan, Slot 2 Magenta, Slot 3 Amber, Slot 4 Mint Green).
+### 2. HARDWARE ARCHITECTURE & CAROUSEL MANAGEMENT:
+- **Carousel Mechanism:** High-precision motorized medication carousel, currently **Locked & Nominal**.
+- **4 Dispenser Bays with Distinct Status Rings:**
+  - **Slot 1 (Cyan / Electric Blue #00f5ff):** Active medication bay.
+  - **Slot 2 (Magenta / Neon Purple #bf00ff):** Active medication bay.
+  - **Slot 3 (Amber / Warm Gold #f59e0b):** Active medication bay.
+  - **Slot 4 (Mint Green / Emerald #10b981):** Active medication bay.
+- **Sensory & Telemetry Systems:** Infrared optical pill-drop sensors and stepper motor torque monitors for dispense verification.
+- **Hopper Inventory:** Central bulk pill hopper tracks pill reserves.
+- **Jam Clearance Protocol:** If a pill obstruction is reported, users can trigger the automated clearance cycle in the Hardware tab, which reverses the carousel rotor and recalibrates the drop sensor.
+
+### 3. SOFTWARE ARCHITECTURE & CLINICAL STAGING PIPELINE:
+- **Prescription Ingestion:** The **Scan** tab ingests clinical prescriptions via high-definition camera snapshots, uploaded PDFs, PNG/JPG images, or clinical text.
+- **AI Document Parser:** Powered by Gemini 1.5 Flash, extracting drug names, exact dosages (e.g., 500mg), administration instructions (sig/frequency), and package quantities into structured JSON.
+- **Interactive Staging:** Extracted medications enter a staging review modal where users can inspect details, edit dosages, and cross-reference interactions before assigning them to hardware carousel slots.
+
+### 4. PHARMACOPEIA, VITAMINS & HEALTH GUIDANCE:
+- **Vitamins & Supplements:**
+  - **Vitamin D (Cholecalciferol):** Fat-soluble secosteroid. Crucial for calcium absorption and bone density. **Best taken in the morning or early afternoon with a meal containing healthy dietary fats** (eggs, avocado, yogurt, nuts, olive oil) to boost absorption by up to 50%. Avoid taking late in the evening to prevent melatonin suppression and sleep disruption.
+  - **Vitamin C & Skincare:** Potent antioxidant essential for collagen synthesis, barrier function, and cellular turnover (often combined with Vitamin E, Niacinamide, and Zinc).
+- **Chronic Disease Medications:**
+  - **Metformin:** Biguanide for Type 2 Diabetes; always take with or immediately after meals to reduce GI irritation.
+  - **Lisinopril:** ACE inhibitor for hypertension; take once daily in the morning at the same time, monitor blood pressure and kidney function.
+  - **Statins (e.g. Atorvastatin):** HMG-CoA reductase inhibitors for hyperlipidemia; take in the evening or at bedtime.
 
 Always answer the user's question directly, accurately, and naturally in clean markdown. Never return a static menu list or refuse general health and vitamin questions.`;
 
@@ -102,19 +131,22 @@ async function callGeminiChat(apiKey, message, history = [], context = {}) {
     throw lastError || new Error('No response from Gemini API');
 }
 
-// Conversational Clinical Engine (used ONLY if API key is missing or network call fails)
-// Ensures true conversational intelligence and answers user questions directly without static cards
+// Conversational Clinical Fallback (activated if server environment key is unconfigured or network is offline)
 function generateConversationalClinicalResponse(message, context = {}) {
     const raw = (message || '').trim();
     const q = raw.toLowerCase();
 
     // 1. Strict Greeting
     if (/^(hi|hello|hey|greetings|good\s+(morning|afternoon|evening)|who\s+are\s+you|help\??)$/i.test(raw)) {
-        return `Hello! I am **MediWallet AI**, your clinical pharmacopeia and health assistant.
+        return `Hello! I am **MediWallet AI**, your clinical pharmacopeia and medical hardware assistant.
 
-I can help answer your questions regarding medication timings, safe dosages, vitamins, drug interactions, and device management. 
+I can assist you with:
+- **Medication Details & Timing:** Dosages, meal instructions, and administration schedules (e.g., Metformin, Lisinopril).
+- **Vitamins & Supplements:** Nutrient timing (e.g., Vitamin D with fat-containing meals), absorption, and skincare health.
+- **Allergy & Interaction Alerts:** Active contraindications for Penicillin and drug-drug safety checks.
+- **Hardware Carousel Controls:** Dispenser status across your 4 illuminated slots, hopper inventory, and jam clearance.
 
-How can I assist you right now?`;
+How can I help you today?`;
     }
 
     // 2. Vitamin D Queries (Timing, Absorption, Meal Guidance)
@@ -211,20 +243,35 @@ According to your MediWallet patient record:
     }
 
     // 8. Hardware & Carousel Diagnostics
-    if (q.includes('hardware') || q.includes('carousel') || q.includes('slot') || q.includes('jam') || q.includes('motor') || q.includes('dispense') || q.includes('device')) {
-        return `### **MediWallet Hardware Status**
+    if (q.includes('hardware') || q.includes('carousel') || q.includes('slot') || q.includes('jam') || q.includes('motor') || q.includes('dispense') || q.includes('device') || q.includes('hopper')) {
+        return `### **MediWallet Hardware & Carousel Status**
 
-- **Carousel State:** Calibrated, locked, and nominal.
-- **4 Dispenser Slots:**
-  - **Slot 1:** Cyan Outline (#00f5ff)
-  - **Slot 2:** Magenta Outline (#bf00ff)
-  - **Slot 3:** Amber Outline (#f59e0b)
-  - **Slot 4:** Mint Green Outline (#10b981)
-- **Optical Sensors:** Infrared drop verification and stepper motor torque monitors are active.
-- If a mechanical obstruction occurs, open the **Hardware** tab to trigger the **Jam Clearance Protocol**.`;
+- **Carousel Rotor:** Calibrated, locked, and in nominal operational state.
+- **4 Dedicated Dispenser Slots:**
+  - **Slot 1:** Cyan Outline (#00f5ff) — Active bay
+  - **Slot 2:** Magenta Outline (#bf00ff) — Active bay
+  - **Slot 3:** Amber Gold Outline (#f59e0b) — Active bay
+  - **Slot 4:** Mint Green Outline (#10b981) — Active bay
+- **Optical Verification:** Dual infrared pill-drop verification sensors and torque monitors are online.
+- **Central Storage:** Hopper reserve active.
+- **Jam Protocol:** To clear a mechanical blockage, open the **Hardware** tab and trigger the automated **Jam Clearance Protocol**.`;
     }
 
-    // 9. Schedule, Routine & Adherence
+    // 9. Software Architecture & Prescription Staging
+    if (q.includes('architecture') || q.includes('pipeline') || q.includes('ocr') || q.includes('scan') || q.includes('how it works') || q.includes('stage') || q.includes('staging')) {
+        return `### **MediWallet Platform Architecture & Clinical Pipeline**
+
+1. **Document Ingestion & Multi-Modal Capture:**
+   - In the **Scan** tab, users upload clinical documents (PDF, PNG, JPG) or capture clear prescriptions via high-definition camera video frames.
+2. **AI Document Extraction:**
+   - Powered by Gemini 1.5 Flash, the engine parses medication names, exact dosages, sig instructions, frequencies, and package quantities into structured JSON.
+3. **Safety & Allergy Interlock:**
+   - Every parsed drug is cross-referenced against your documented Penicillin allergy and clinical profile before dispensing.
+4. **Hardware Staging Queue:**
+   - Approved medications are staged directly into available carousel slots (1 through 4) with synchronized LED status rings.`;
+    }
+
+    // 10. Schedule, Routine & Adherence
     if (q.includes('schedule') || q.includes('time') || q.includes('when') || q.includes('routine') || q.includes('adherence')) {
         return `### **Medication Schedule Guidance**
 
@@ -233,7 +280,7 @@ According to your MediWallet patient record:
 - **Adherence Tracking:** Your current adherence score is **92%**. Maintaining consistent daily timing ensures stable therapeutic plasma levels.`;
     }
 
-    // 10. Missed Doses
+    // 11. Missed Doses
     if (q.includes('miss') || q.includes('forgot') || q.includes('skip')) {
         return `### **Guidance on Missed Doses**
 
@@ -242,7 +289,7 @@ According to your MediWallet patient record:
 - **Safety Warning:** **Never double up on doses** to compensate for a forgotten pill, as this increases the risk of toxicity or adverse effects.`;
     }
 
-    // 11. Conversational Response for Any Other Health Query
+    // 12. Conversational Response for Any Other Health Query
     return `### **Clinical Guidance: ${raw.length > 60 ? raw.slice(0, 60) + '...' : raw}**
 
 Regarding your query:
@@ -258,7 +305,7 @@ module.exports = async function handler(req, res) {
     // CORS
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-api-key');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
     if (req.method === 'OPTIONS') {
         res.writeHead(200);
@@ -280,7 +327,6 @@ module.exports = async function handler(req, res) {
         let userMessage = '';
         let history = [];
         let context = {};
-        let apiKey = '';
 
         if (req.method === 'GET') {
             if (qMessage && qMessage.trim()) {
@@ -314,11 +360,6 @@ module.exports = async function handler(req, res) {
             userMessage = (body.message || body.query || body.text || body.prompt || qMessage || '').trim();
             history = Array.isArray(body.history) ? body.history : [];
             context = body.context || {};
-            apiKey = body.apiKey || 
-                     req.headers['x-api-key'] || 
-                     (req.headers['authorization'] ? req.headers['authorization'].replace(/^Bearer\s+/i, '') : '') || 
-                     process.env.GEMINI_API_KEY || 
-                     process.env.GOOGLE_API_KEY || '';
         } else {
             res.writeHead(405, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ error: 'Method not allowed. Use GET or POST.' }));
@@ -331,10 +372,12 @@ module.exports = async function handler(req, res) {
             return;
         }
 
+        // Secure Backend Enforcement: Exclusively rely on server-side GEMINI_API_KEY environment variable
+        const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '';
+
         let reply = '';
         let source = 'fallback';
 
-        // Direct AI Passthrough: Send user raw message directly to Gemini 1.5 Flash
         if (apiKey) {
             try {
                 reply = await callGeminiChat(apiKey, userMessage, history, context);
@@ -345,7 +388,7 @@ module.exports = async function handler(req, res) {
                 source = 'clinical-engine-fallback';
             }
         } else {
-            console.log('[AI Chat] No Gemini API key provided. Running conversational clinical engine...');
+            console.log('[AI Chat] Running conversational clinical engine...');
             reply = generateConversationalClinicalResponse(userMessage, context);
             source = 'clinical-engine';
         }
