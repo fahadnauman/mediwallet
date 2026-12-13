@@ -1,4 +1,5 @@
 {
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/mediwallet.glb", "destination": "/public/mediwallet.glb" },
     { "source": "/images/(.*)", "destination": "/public/images/$1" },
