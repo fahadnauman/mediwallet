@@ -29,6 +29,9 @@
   </script>
 </head>
 <body>
+  <!-- Full-Viewport Mouse-Reactive MediWallet Particle Background (No Box Clipping) -->
+  <canvas id="mediwallet-particles" class="particle-canvas" aria-hidden="true"></canvas>
+
   <!-- =====================================================================
        Scrollytelling Track: Sticky 3D Stage across Hero & 4 Feature Screens
        ===================================================================== -->
@@ -39,9 +42,6 @@
         <div class="hero-ambient-wash"></div>
         <div class="studio-floor-ring"></div>
       </div>
-
-      <!-- Mouse-Reactive MediWallet Particle Background -->
-      <canvas id="mediwallet-particles" class="particle-canvas"></canvas>
 
       <div class="hero-stage-layer" id="stage-wrapper" aria-label="Interactive 3D MediWallet Dispenser">
         <canvas id="mediwallet-canvas" class="stage-canvas"></canvas>
@@ -75,16 +75,11 @@
       <div class="hero-grid-overlay">
         <header class="mw-topbar">
           <a href="#hero" class="mw-logo" aria-label="MediWallet Home">
-            <img
-              src="/images/Screenshot%202026-12-14%20031305.png"
-              alt="MediWallet"
-              class="hero-static-logo"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
-            />
-            <span class="mw-logo-fallback" style="display:none;">
-              <span class="mw-logo-mark">MW</span>
-              <span class="mw-logo-text">MEDI<span>WALLET</span></span>
-            </span>
+            <svg class="mw-brand-svg" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+              <path d="M4 22V6l9 8 9-8" stroke="#0F3D68" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 22l9-8 9 8V6" stroke="#10B981" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="mw-logo-text">MEDI<span>WALLET</span></span>
           </a>
 
           <nav aria-label="Primary Navigation">
@@ -295,6 +290,41 @@
             <h3>MeitY NIDHI-EIR (Maker Village, Kochi)</h3>
             <p>₹4L Government Grant Support</p>
           </article>
+        </div>
+
+        <!-- Institutional Partner Logos Strip (Bottom End of Backing Section) -->
+        <div class="partner-logos-bar reveal-card" aria-label="Supported By Institutional Partners">
+          <div class="partner-logo-item">
+            <span class="partner-badge partner-badge--navy">HTIC</span>
+            <div class="partner-meta">
+              <strong>IIT Madras</strong>
+              <span>Healthcare Technology Innovation Centre</span>
+            </div>
+          </div>
+
+          <div class="partner-logo-item">
+            <span class="partner-badge partner-badge--crimson">LIVE</span>
+            <div class="partner-meta">
+              <strong>IIM Kozhikode</strong>
+              <span>Laboratory for Innovation, Venturing &amp; Entrepreneurship</span>
+            </div>
+          </div>
+
+          <div class="partner-logo-item">
+            <span class="partner-badge partner-badge--emerald">MV</span>
+            <div class="partner-meta">
+              <strong>Maker Village</strong>
+              <span>Kochi MedTech Hardware Incubator</span>
+            </div>
+          </div>
+
+          <div class="partner-logo-item">
+            <span class="partner-badge partner-badge--blue">IIITMK</span>
+            <div class="partner-meta">
+              <strong>IIITM-K</strong>
+              <span>Digital University Kerala</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -774,7 +804,10 @@
   <footer class="mw-footer">
     <div class="mw-footer-inner">
       <a href="#hero" class="mw-logo" aria-label="MediWallet Top">
-        <span class="mw-logo-mark">MW</span>
+        <svg class="mw-brand-svg" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+          <path d="M4 22V6l9 8 9-8" stroke="#0F3D68" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 22l9-8 9 8V6" stroke="#10B981" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <span class="mw-logo-text">MEDI<span>WALLET</span></span>
       </a>
 

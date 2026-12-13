@@ -26,10 +26,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.18;
   renderer.shadowMap.enabled = false;
 
   const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -40,19 +40,19 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   camera.position.set(0.32, 0.34, 4.45);
   camera.lookAt(0, -0.02, 0);
 
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe8f1f8, 1.35);
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe8f1f8, 1.05);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
   keyLight.position.set(-3.2, 4.8, 3.8);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xe2e8f0, 0.55);
+  const fillLight = new THREE.DirectionalLight(0xe2e8f0, 0.52);
   fillLight.position.set(3.8, 1.6, 2.6);
   scene.add(fillLight);
 
   // Clean neutral-cool top-right rim light for Light Mode cyclorama separation
-  const rimLight = new THREE.DirectionalLight(0xf8fafc, 0.65);
+  const rimLight = new THREE.DirectionalLight(0xf8fafc, 0.72);
   rimLight.position.set(3.2, 2.6, -3.4);
   scene.add(rimLight);
 
@@ -127,7 +127,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   let dampedPointerX = 0;
   let dampedPointerY = 0;
   let isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
-  let targetExposure = isDarkTheme ? 1.10 : 1.35;
+  let targetExposure = isDarkTheme ? 1.06 : 1.18;
   let trackInView = true;
 
   const choreographyState = {
@@ -209,8 +209,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     const isMobile = vw <= 767;
     const isTablet = vw > 767 && vw <= 1024;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
-    activeParticleCount = isMobile ? 28 : PARTICLE_COUNT;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2));
+    activeParticleCount = isMobile ? 38 : PARTICLE_COUNT;
 
     if (isMobile) {
       camera.position.set(0.24, 0.28, 5.15);
@@ -230,9 +230,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     }
 
     if (particleCanvas && particleCtx) {
-      const pDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
-      pWidth = particleCanvas.clientWidth || vw;
-      pHeight = particleCanvas.clientHeight || window.innerHeight;
+      const pDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
+      pWidth = vw;
+      pHeight = window.innerHeight || 844;
       particleCanvas.width = Math.floor(pWidth * pDpr);
       particleCanvas.height = Math.floor(pHeight * pDpr);
       particleCtx.setTransform(pDpr, 0, 0, pDpr, 0, 0);
@@ -454,12 +454,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
             ['map', 'emissiveMap', 'normalMap', 'roughnessMap'].forEach((slot) => {
               if (mat[slot]) {
                 mat[slot].anisotropy = maxAnisotropy;
+                mat[slot].minFilter = THREE.LinearMipmapLinearFilter;
+                mat[slot].magFilter = THREE.LinearFilter;
                 mat[slot].needsUpdate = true;
               }
             });
-            if ('roughness' in mat) mat.roughness = 0.68;
-            if ('metalness' in mat) mat.metalness = 0.02;
-            if ('envMapIntensity' in mat) mat.envMapIntensity = 0.48;
+            if ('roughness' in mat) mat.roughness = 0.52;
+            if ('metalness' in mat) mat.metalness = 0.04;
+            if ('envMapIntensity' in mat) mat.envMapIntensity = 0.55;
             mat.needsUpdate = true;
           });
         }
@@ -643,10 +645,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   window.MediWalletStage = {
     setTheme(isDark) {
       isDarkTheme = Boolean(isDark);
-      targetExposure = isDarkTheme ? 1.10 : 1.35;
-      hemiLight.intensity = isDarkTheme ? 0.95 : 1.35;
-      keyLight.intensity = isDarkTheme ? 1.45 : 1.65;
-      rimLight.intensity = isDarkTheme ? 0.45 : 0.65;
+      targetExposure = isDarkTheme ? 1.06 : 1.18;
+      hemiLight.intensity = isDarkTheme ? 0.90 : 1.05;
+      keyLight.intensity = isDarkTheme ? 1.42 : 1.55;
+      rimLight.intensity = isDarkTheme ? 0.50 : 0.72;
       aoDisc.material.map = isDarkTheme ? darkAoTex : lightAoTex;
       aoDisc.material.needsUpdate = true;
       floorDisc.material.map = isDarkTheme ? darkFloorTex : lightFloorTex;
