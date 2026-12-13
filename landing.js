@@ -913,3 +913,145 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     }
   });
 })();
+
+/**
+ * Client-Side B&W Cutout Avatar Helper (#team Pop-Out Portraits)
+ * - Samples outer border pixels, flood-fills edge-connected background,
+ *   feathers edges & bottom, converts to crisp B&W, and falls back gracefully.
+ */
+(function initFounderCutouts() {
+  const imgs = document.querySelectorAll('img[data-cutout-avatar="true"]');
+  if (!imgs.length) return;
+
+  function processImage(imgEl) {
+    const srcUrl = imgEl.getAttribute('src');
+    if (!srcUrl || srcUrl.startsWith('data:')) return;
+
+    const loader = new Image();
+    loader.crossOrigin = 'anonymous';
+    loader.onload = () => {
+      try {
+        const maxDim = 360;
+        const scale = Math.min(1, maxDim / Math.max(loader.naturalWidth || 1, loader.naturalHeight || 1));
+        const w = Math.max(1, Math.round(loader.naturalWidth * scale));
+        const h = Math.max(1, Math.round(loader.naturalHeight * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
+
+        ctx.drawImage(loader, 0, 0, w, h);
+        const imageData = ctx.getImageData(0, 0, w, h);
+        const data = imageData.data;
+
+        // Sample outer top & upper-side border pixels to estimate backdrop color
+        let rSum = 0;
+        let gSum = 0;
+        let bSum = 0;
+        let sampleCount = 0;
+        for (let x = 0; x < w; x += 2) {
+          const iTop = x * 4;
+          rSum += data[iTop];
+          gSum += data[iTop + 1];
+          bSum += data[iTop + 2];
+          sampleCount++;
+        }
+        for (let y = 0; y < Math.floor(h * 0.65); y += 2) {
+          const iLeft = y * w * 4;
+          const iRight = (y * w + (w - 1)) * 4;
+          rSum += data[iLeft] + data[iRight];
+          gSum += data[iLeft + 1] + data[iRight + 1];
+          bSum += data[iLeft + 2] + data[iRight + 2];
+          sampleCount += 2;
+        }
+        const bgR = rSum / Math.max(1, sampleCount);
+        const bgG = gSum / Math.max(1, sampleCount);
+        const bgB = bSum / Math.max(1, sampleCount);
+
+        // Edge-connected BFS flood fill so inner highlights are preserved
+        const total = w * h;
+        const visited = new Uint8Array(total);
+        const isBg = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        let head = 0;
+        let tail = 0;
+
+        const TOL_SQ = 46 * 46;
+        function colorDistSq(idx) {
+          const p = idx * 4;
+          const dr = data[p] - bgR;
+          const dg = data[p + 1] - bgG;
+          const db = data[p + 2] - bgB;
+          return dr * dr + dg * dg + db * db;
+        }
+
+        function pushSeed(idx) {
+          if (!visited[idx] && colorDistSq(idx) <= TOL_SQ) {
+            visited[idx] = 1;
+            isBg[idx] = 1;
+            queue[tail++] = idx;
+          }
+        }
+
+        for (let x = 0; x < w; x++) {
+          pushSeed(x);
+          pushSeed((h - 1) * w + x);
+        }
+        for (let y = 0; y < h; y++) {
+          pushSeed(y * w);
+          pushSeed(y * w + (w - 1));
+        }
+
+        while (head < tail) {
+          const curr = queue[head++];
+          const cx = curr % w;
+          const cy = (curr - cx) / w;
+          if (cx > 0) pushSeed(curr - 1);
+          if (cx < w - 1) pushSeed(curr + 1);
+          if (cy > 0) pushSeed(curr - w);
+          if (cy < h - 1) pushSeed(curr + w);
+        }
+
+        // Convert to crisp B&W, apply keyed alpha + soft edge/bottom feather
+        const fadeStart = Math.floor(h * 0.88);
+        for (let y = 0; y < h; y++) {
+          const bottomFactor = y >= fadeStart ? 1 - (y - fadeStart) / Math.max(1, h - fadeStart) : 1;
+          for (let x = 0; x < w; x++) {
+            const idx = y * w + x;
+            const p = idx * 4;
+
+            // B&W luminance + gentle contrast
+            let lum = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+            lum = Math.max(0, Math.min(255, (lum - 128) * 1.1 + 128));
+            data[p] = lum;
+            data[p + 1] = lum;
+            data[p + 2] = lum;
+
+            if (isBg[idx]) {
+              data[p + 3] = 0;
+            } else {
+              // Soften 1px silhouette edge touching background
+              const touchesBg =
+                (x > 0 && isBg[idx - 1]) ||
+                (x < w - 1 && isBg[idx + 1]) ||
+                (y > 0 && isBg[idx - w]) ||
+                (y < h - 1 && isBg[idx + w]);
+              const edgeAlpha = touchesBg ? 155 : 255;
+              data[p + 3] = Math.round(edgeAlpha * bottomFactor);
+            }
+          }
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+        imgEl.src = canvas.toDataURL('image/png');
+      } catch (_err) {
+        // Fallback: keep original <img> with CSS grayscale(100%) intact
+      }
+    };
+    loader.src = srcUrl;
+  }
+
+  imgs.forEach(processImage);
+})();

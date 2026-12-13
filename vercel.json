@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/mediwallet.glb", "destination": "/public/mediwallet.glb" },
+    { "source": "/images/(.*)", "destination": "/public/images/$1" },
     { "source": "/api/(.*)", "destination": "/api/$1" }
   ],
   "headers": [

@@ -75,8 +75,16 @@
       <div class="hero-grid-overlay">
         <header class="mw-topbar">
           <a href="#hero" class="mw-logo" aria-label="MediWallet Home">
-            <span class="mw-logo-mark">MW</span>
-            <span class="mw-logo-text">MEDI<span>WALLET</span></span>
+            <img
+              src="/images/Screenshot%202026-12-14%20031305.png"
+              alt="MediWallet"
+              class="hero-static-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            />
+            <span class="mw-logo-fallback" style="display:none;">
+              <span class="mw-logo-mark">MW</span>
+              <span class="mw-logo-text">MEDI<span>WALLET</span></span>
+            </span>
           </a>
 
           <nav aria-label="Primary Navigation">
@@ -616,44 +624,92 @@
         </h2>
       </div>
 
-      <div class="leadership-grid">
-        <article class="leader-card reveal-card">
-          <div class="leader-head">
-            <div class="leader-monogram" aria-hidden="true">MS</div>
-            <div>
+      <div class="leadership-grid leadership-grid--popout">
+        <!-- 1. Mohammed Sanan -->
+        <article class="leader-card founder-card founder-card--popout reveal-card">
+          <div class="founder-popout-wrap">
+            <img
+              src="/images/Screenshot%202026-12-14%20031357.png"
+              alt="Mohammed Sanan"
+              class="founder-popout-img"
+              data-cutout-avatar="true"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="founder-popout-fallback" style="display:none;" aria-hidden="true">MS</div>
+          </div>
+
+          <div class="founder-details-stack">
+            <div class="founder-detail-box founder-detail-box--header">
+              <div class="founder-box-label">Name &amp; Role</div>
               <h3>Mohammed Sanan</h3>
-              <div class="leader-role">Clinical Care &amp; Operations</div>
+              <p class="founder-role-line">B.Sc. Cardiac Care Technologist</p>
+            </div>
+
+            <div class="founder-detail-box">
+              <div class="founder-box-label">Experience &amp; Clinical Insight</div>
+              <p class="founder-box-text">
+                Experience at <strong>JSS Hospital, Mysore</strong> (CCU and OPD, assisting in cardiac procedures). Gained firsthand insight into challenges chronic patients face with medication adherence and caregiver dependency.
+              </p>
             </div>
           </div>
-          <p class="leader-cred">
-            B.Sc. Cardiac Care Technologist — JSS Hospital, Mysore (CCU &amp; OPD clinical care)
-          </p>
         </article>
 
-        <article class="leader-card reveal-card">
-          <div class="leader-head">
-            <div class="leader-monogram" aria-hidden="true">FH</div>
-            <div>
+        <!-- 2. Dr. Faris Hussain -->
+        <article class="leader-card founder-card founder-card--popout reveal-card">
+          <div class="founder-popout-wrap">
+            <img
+              src="/images/Screenshot%202026-12-14%20031406.png"
+              alt="Dr. Faris Hussain"
+              class="founder-popout-img"
+              data-cutout-avatar="true"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="founder-popout-fallback" style="display:none;" aria-hidden="true">FH</div>
+          </div>
+
+          <div class="founder-details-stack">
+            <div class="founder-detail-box founder-detail-box--header">
+              <div class="founder-box-label">Name &amp; Affiliation</div>
               <h3>Dr. Faris Hussain</h3>
-              <div class="leader-role">Clinical Advisor &amp; Critical Care</div>
+              <p class="founder-role-line">Head &amp; Senior Consultant, <strong>IQRAA International Hospital &amp; Research Centre</strong></p>
+            </div>
+
+            <div class="founder-detail-box">
+              <div class="founder-box-label">Experience &amp; Credentials</div>
+              <p class="founder-box-text">
+                11 years experience in critical care. Doctor of Medicine – MD, Anaesthesiology; graduated from <strong>All India Institute of Medical Sciences (AIIMS Delhi)</strong>.
+              </p>
             </div>
           </div>
-          <p class="leader-cred">
-            Head &amp; Senior Consultant, IQRAA International Hospital — MD Anaesthesiology, AIIMS Delhi (11+ yrs)
-          </p>
         </article>
 
-        <article class="leader-card reveal-card">
-          <div class="leader-head">
-            <div class="leader-monogram" aria-hidden="true">AI</div>
-            <div>
+        <!-- 3. Al Imtiyas S -->
+        <article class="leader-card founder-card founder-card--popout reveal-card">
+          <div class="founder-popout-wrap">
+            <img
+              src="/images/Screenshot%202026-12-14%20031414.png"
+              alt="Al Imtiyas S"
+              class="founder-popout-img"
+              data-cutout-avatar="true"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="founder-popout-fallback" style="display:none;" aria-hidden="true">AI</div>
+          </div>
+
+          <div class="founder-details-stack">
+            <div class="founder-detail-box founder-detail-box--header">
+              <div class="founder-box-label">Name &amp; Specialty</div>
               <h3>Al Imtiyas S</h3>
-              <div class="leader-role">Medical Robotics Engineering</div>
+              <p class="founder-role-line">Mechanical Engineer specializing in medical robotics.</p>
+            </div>
+
+            <div class="founder-detail-box">
+              <div class="founder-box-label">Experience &amp; Leadership</div>
+              <p class="founder-box-text">
+                Led end-to-end design and development of an <strong>ISO 13485-compliant robotic system</strong> under medical device standards, and managed a multidisciplinary team for CAD, materials, and development (Exobonic Innovations / IEEE Kerala Section).
+              </p>
             </div>
           </div>
-          <p class="leader-cred">
-            Medical Robotics Mechanical Engineer — ISO 13485 system design (Exobonic Innovations / IEEE Kerala)
-          </p>
         </article>
       </div>
     </div>

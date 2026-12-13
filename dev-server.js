@@ -20,7 +20,7 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
+  const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   let relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
   relPath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
 
