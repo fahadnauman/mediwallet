@@ -187,11 +187,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     { fill: 'rgba(5, 150, 105, 0.56)', hi: 'rgba(110, 231, 183, 0.75)' },   // Emerald #059669
     { fill: 'rgba(16, 185, 129, 0.52)', hi: 'rgba(167, 243, 208, 0.72)' },  // Emerald #10B981
   ];
-  const DARK_PALETTE = [
-    'rgba(56, 189, 248, 0.34)',
-    'rgba(16, 185, 129, 0.38)',
-    'rgba(148, 163, 184, 0.24)',
-    'rgba(52, 211, 153, 0.28)',
+  const DARK_CRYSTALS = [
+    { fill: 'rgba(56, 189, 248, 0.64)', hi: 'rgba(125, 211, 252, 0.88)', edge: 'rgba(186, 230, 253, 0.72)' },  // Cyan #38BDF8
+    { fill: 'rgba(96, 165, 250, 0.60)', hi: 'rgba(147, 197, 253, 0.86)', edge: 'rgba(191, 219, 254, 0.68)' },  // Ice Blue #60A5FA
+    { fill: 'rgba(52, 211, 153, 0.66)', hi: 'rgba(110, 231, 183, 0.88)', edge: 'rgba(167, 243, 208, 0.74)' },  // Bright Emerald #34D399
+    { fill: 'rgba(16, 185, 129, 0.62)', hi: 'rgba(110, 231, 183, 0.85)', edge: 'rgba(167, 243, 208, 0.70)' },  // Emerald #10B981
+    { fill: 'rgba(125, 211, 252, 0.58)', hi: 'rgba(224, 242, 254, 0.86)', edge: 'rgba(186, 230, 253, 0.66)' }, // Ice Cyan #7DD3FC
   ];
   const CRYSTAL_TYPES = ['diamond', 'shard', 'prism'];
   const DARK_SHAPES = ['capsule', 'dot', 'ring'];
@@ -260,14 +261,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         crystalType: CRYSTAL_TYPES[i % 3],
         darkShape: DARK_SHAPES[i % 3],
         lightIdx: i % LIGHT_CRYSTALS.length,
-        darkIdx: i % DARK_PALETTE.length,
+        darkIdx: i % DARK_CRYSTALS.length,
       });
     }
   }
 
-  function drawCrystal(ctx, p) {
-    const c = LIGHT_CRYSTALS[p.lightIdx];
-    const s = p.size;
+  function drawCrystal(ctx, p, isDark) {
+    const c = isDark ? DARK_CRYSTALS[p.darkIdx] : LIGHT_CRYSTALS[p.lightIdx];
+    const s = isDark ? p.size * 1.12 : p.size;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.angle);
@@ -290,6 +291,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       ctx.closePath();
       ctx.fillStyle = c.hi;
       ctx.fill();
+
+      if (isDark && c.edge) {
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 1.35);
+        ctx.lineTo(s * 0.85, 0);
+        ctx.lineTo(0, s * 1.35);
+        ctx.lineTo(-s * 0.85, 0);
+        ctx.closePath();
+        ctx.strokeStyle = c.edge;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
     } else if (p.crystalType === 'shard') {
       // Elongated crystal shard
       ctx.beginPath();
@@ -308,6 +321,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       ctx.closePath();
       ctx.fillStyle = c.hi;
       ctx.fill();
+
+      if (isDark && c.edge) {
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 1.8);
+        ctx.lineTo(s * 0.52, -s * 0.2);
+        ctx.lineTo(0, s * 1.6);
+        ctx.lineTo(-s * 0.52, s * 0.1);
+        ctx.closePath();
+        ctx.strokeStyle = c.edge;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
     } else {
       // 6-sided clinical prism
       ctx.beginPath();
@@ -321,8 +346,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       ctx.closePath();
       ctx.fillStyle = c.fill;
       ctx.fill();
-      ctx.strokeStyle = c.hi;
-      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = isDark && c.edge ? c.edge : c.hi;
+      ctx.lineWidth = isDark ? 1.05 : 0.9;
       ctx.stroke();
     }
 
@@ -390,11 +415,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       p.y += p.vy;
       p.angle += p.spin;
 
-      if (isDarkTheme) {
-        drawDarkParticle(particleCtx, p);
-      } else {
-        drawCrystal(particleCtx, p);
-      }
+      drawCrystal(particleCtx, p, isDarkTheme);
     }
   }
 

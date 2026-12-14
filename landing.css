@@ -2165,36 +2165,60 @@ button {
 }
 
 @media (max-width: 767px) {
-  /* Balanced Mobile Hero Flow: Topbar + 3 Stats -> 340px 3D Stage -> Headline + Overview + CTA */
+  /* Balanced Mobile Hero Flow: Topbar + 3 Stats -> 310px 3D Stage -> Headline + Overview + CTA */
   .sticky-stage-shell {
     position: absolute;
-    top: 132px;
+    top: 152px;
     left: 0;
     right: 0;
-    height: 330px;
+    height: 310px;
     margin-bottom: 0;
   }
 
   .hero-grid-overlay {
-    padding: 18px 18px 34px;
-    gap: 20px;
+    padding: 16px 18px 34px;
+    gap: 18px;
+  }
+
+  .mw-topbar {
+    gap: 12px;
+  }
+
+  .theme-toggle-btn,
+  .nav-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .hero-mid-row {
     flex-direction: column;
     gap: 14px;
-    margin-top: 6px;
-    margin-bottom: 334px;
+    margin-top: 8px;
+    margin-bottom: 326px;
   }
 
   .hero-stats-group {
     width: 100%;
-    justify-content: space-between;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-arch);
+    border-bottom: 1px solid var(--border-arch);
+  }
+
+  .hero-stat {
+    padding: 0 10px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-stat:not(:last-child) {
+    border-right: 1px solid var(--border-arch);
   }
 
   .hero-stat-num {
-    font-size: 1.38rem;
+    font-size: 1.32rem;
   }
 
   .hero-upper-right {
@@ -2216,13 +2240,20 @@ button {
 
   .partner-logos-row {
     width: 100%;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .partner-logo-item {
-    flex: 1 1 calc(50% - 6px);
-    min-width: 140px;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+
+  .partner-logo-name {
+    font-size: 0.76rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hero-lower-right {
@@ -2257,7 +2288,12 @@ button {
   .backing-screen,
   .post-track-section,
   .pilot-cta-band {
-    padding: 52px 18px;
+    padding: 50px 18px;
+  }
+
+  .leadership-grid--popout {
+    margin-top: 72px;
+    row-gap: 80px;
   }
 
   .backing-grid,
